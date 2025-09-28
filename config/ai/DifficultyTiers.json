@@ -1,0 +1,180 @@
+{
+  "difficultyTiers": {
+    "rookie": {
+      "id": "rookie",
+      "displayName": "Rookie",
+      "difficultyRange": [1.0, 2.0],
+      "baseStats": {
+        "reactionTimeMs": [800, 1200],
+        "accuracyPercent": [45, 65],
+        "movementSpeed": 0.7,
+        "aggressionLevel": 0.3,
+        "riskTolerance": 0.2,
+        "learningRate": 0.1
+      },
+      "behaviors": {
+        "movement": {
+          "pattern": "conservative",
+          "predictability": 0.8,
+          "evasionChance": 0.3,
+          "advancedManeuvers": false
+        },
+        "combat": {
+          "targetingStrategy": "closest",
+          "leadTargeting": false,
+          "weaponSwitching": "rare",
+          "retreatThreshold": 0.7
+        },
+        "resource": {
+          "powerUpPriority": "health",
+          "ammoConservation": 0.8,
+          "riskForReward": 0.2
+        }
+      },
+      "adaptiveSettings": {
+        "difficultyIncreaseRate": 0.05,
+        "maxAdaptation": 0.3,
+        "adaptationWindow": 10
+      }
+    },
+    "veteran": {
+      "id": "veteran",
+      "displayName": "Veteran",
+      "difficultyRange": [2.1, 4.0],
+      "baseStats": {
+        "reactionTimeMs": [500, 800],
+        "accuracyPercent": [65, 80],
+        "movementSpeed": 0.85,
+        "aggressionLevel": 0.5,
+        "riskTolerance": 0.4,
+        "learningRate": 0.15
+      },
+      "behaviors": {
+        "movement": {
+          "pattern": "adaptive",
+          "predictability": 0.6,
+          "evasionChance": 0.6,
+          "advancedManeuvers": true
+        },
+        "combat": {
+          "targetingStrategy": "tactical",
+          "leadTargeting": true,
+          "weaponSwitching": "situational",
+          "retreatThreshold": 0.5
+        },
+        "resource": {
+          "powerUpPriority": "balanced",
+          "ammoConservation": 0.6,
+          "riskForReward": 0.4
+        }
+      },
+      "adaptiveSettings": {
+        "difficultyIncreaseRate": 0.08,
+        "maxAdaptation": 0.5,
+        "adaptationWindow": 8
+      }
+    },
+    "ace": {
+      "id": "ace",
+      "displayName": "Ace",
+      "difficultyRange": [4.1, 6.0],
+      "baseStats": {
+        "reactionTimeMs": [300, 500],
+        "accuracyPercent": [80, 90],
+        "movementSpeed": 0.95,
+        "aggressionLevel": 0.7,
+        "riskTolerance": 0.6,
+        "learningRate": 0.2
+      },
+      "behaviors": {
+        "movement": {
+          "pattern": "unpredictable",
+          "predictability": 0.4,
+          "evasionChance": 0.8,
+          "advancedManeuvers": true
+        },
+        "combat": {
+          "targetingStrategy": "strategic",
+          "leadTargeting": true,
+          "weaponSwitching": "optimal",
+          "retreatThreshold": 0.3
+        },
+        "resource": {
+          "powerUpPriority": "strategic",
+          "ammoConservation": 0.4,
+          "riskForReward": 0.6
+        }
+      },
+      "adaptiveSettings": {
+        "difficultyIncreaseRate": 0.12,
+        "maxAdaptation": 0.7,
+        "adaptationWindow": 6
+      }
+    },
+    "legend": {
+      "id": "legend",
+      "displayName": "Legend",
+      "difficultyRange": [6.1, 8.0],
+      "baseStats": {
+        "reactionTimeMs": [150, 300],
+        "accuracyPercent": [90, 95],
+        "movementSpeed": 1.0,
+        "aggressionLevel": 0.8,
+        "riskTolerance": 0.7,
+        "learningRate": 0.25
+      },
+      "behaviors": {
+        "movement": {
+          "pattern": "masterful",
+          "predictability": 0.2,
+          "evasionChance": 0.9,
+          "advancedManeuvers": true
+        },
+        "combat": {
+          "targetingStrategy": "perfect",
+          "leadTargeting": true,
+          "weaponSwitching": "frame_perfect",
+          "retreatThreshold": 0.15
+        },
+        "resource": {
+          "powerUpPriority": "optimal",
+          "ammoConservation": 0.2,
+          "riskForReward": 0.8
+        }
+      },
+      "adaptiveSettings": {
+        "difficultyIncreaseRate": 0.15,
+        "maxAdaptation": 0.9,
+        "adaptationWindow": 4
+      }
+    }
+  },
+  "globalSettings": {
+    "adaptationEnabled": true,
+    "minimumDifficulty": 1.0,
+    "maximumDifficulty": 8.0,
+    "dynamicScaling": {
+      "enabled": true,
+      "scalingFactor": 0.1,
+      "evaluationInterval": 30.0,
+      "performanceWindow": 5
+    },
+    "behaviorVariance": {
+      "enabled": true,
+      "variancePercent": 15,
+      "randomSeed": "match_based"
+    },
+    "neuralLearning": {
+      "enabled": true,
+      "patternMemorySize": 1000,
+      "learningDecayRate": 0.02,
+      "confidenceThreshold": 0.8
+    }
+  },
+  "performanceThresholds": {
+    "cpuBudgetMs": 5.0,
+    "memoryLimitMB": 16,
+    "updateFrequencyHz": [15, 30, 60, 120],
+    "lodDistanceThresholds": [50, 100, 200, 400]
+  }
+}

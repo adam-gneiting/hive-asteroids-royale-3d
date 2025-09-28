@@ -1,0 +1,180 @@
+{
+  "metalOptimization": {
+    "version": "3.0",
+    "features": {
+      "meshShaders": true,
+      "raytracing": false,
+      "variableRateShading": true,
+      "memorylessRenderTargets": true,
+      "tileShading": true,
+      "indirectCommandBuffers": true
+    },
+    "renderPipeline": {
+      "tileBasedDeferredRenderer": {
+        "enabled": true,
+        "gBufferFormat": "RGBA16Float",
+        "depthFormat": "Depth32Float",
+        "maxLights": 256,
+        "tileSize": 16
+      },
+      "forwardRenderer": {
+        "enabled": true,
+        "msaaLevel": 4,
+        "maxDrawCalls": 2000,
+        "instancedRendering": true
+      }
+    },
+    "shaderOptimization": {
+      "fastMath": true,
+      "precisionHints": {
+        "vertex": "highp",
+        "fragment": "mediump",
+        "compute": "highp"
+      },
+      "shaderVariants": {
+        "ultraHigh": {
+          "defines": ["ULTRA_QUALITY", "ADVANCED_LIGHTING", "VOLUMETRIC_FOG"],
+          "features": ["PBR_FULL", "SHADOWS_CASCADE", "REFLECTIONS_SSR"]
+        },
+        "high": {
+          "defines": ["HIGH_QUALITY", "STANDARD_LIGHTING"],
+          "features": ["PBR_SIMPLIFIED", "SHADOWS_SINGLE", "REFLECTIONS_CUBE"]
+        },
+        "medium": {
+          "defines": ["MEDIUM_QUALITY"],
+          "features": ["BLINN_PHONG", "SHADOWS_BASIC"]
+        },
+        "low": {
+          "defines": ["LOW_QUALITY", "MOBILE_OPTIMIZED"],
+          "features": ["LAMBERT", "NO_SHADOWS"]
+        }
+      }
+    },
+    "textureOptimization": {
+      "compressionFormat": "ASTC",
+      "mipmapGeneration": "GPU",
+      "streamingSettings": {
+        "enabled": true,
+        "memoryBudget": "512MB",
+        "loadDistance": 1000.0,
+        "unloadDistance": 2000.0
+      },
+      "qualitySettings": {
+        "ultraHigh": {
+          "resolution": "Native",
+          "filterMode": "Trilinear",
+          "anisotropicLevel": 16
+        },
+        "high": {
+          "resolution": "Native",
+          "filterMode": "Bilinear",
+          "anisotropicLevel": 8
+        },
+        "medium": {
+          "resolution": "0.8x",
+          "filterMode": "Bilinear",
+          "anisotropicLevel": 4
+        },
+        "low": {
+          "resolution": "0.6x",
+          "filterMode": "Point",
+          "anisotropicLevel": 1
+        }
+      }
+    },
+    "memoryManagement": {
+      "heapTypes": {
+        "unified": {
+          "enabled": true,
+          "size": "Auto",
+          "cacheMode": "WriteCombined"
+        },
+        "private": {
+          "enabled": true,
+          "size": "256MB",
+          "cacheMode": "DefaultCache"
+        }
+      },
+      "bufferPooling": {
+        "enabled": true,
+        "vertexBufferPool": "64MB",
+        "indexBufferPool": "32MB",
+        "uniformBufferPool": "16MB"
+      },
+      "resourceTracking": {
+        "enabled": true,
+        "captureCallStack": false,
+        "trackLeaks": true
+      }
+    },
+    "performance": {
+      "gpu": {
+        "commandBufferReuse": true,
+        "parallelEncoding": true,
+        "indirectDrawing": true,
+        "tessellation": false
+      },
+      "cpu": {
+        "multithreadedRendering": true,
+        "asyncResourceLoading": true,
+        "frustumCulling": true,
+        "occlusionCulling": true
+      },
+      "thermalManagement": {
+        "monitoring": {
+          "enabled": true,
+          "interval": 1.0,
+          "thresholds": {
+            "nominal": 0.0,
+            "fair": 0.33,
+            "serious": 0.66,
+            "critical": 0.9
+          }
+        },
+        "adaptiveSettings": {
+          "fair": {
+            "targetFrameRate": 60,
+            "qualityReduction": 0.1
+          },
+          "serious": {
+            "targetFrameRate": 30,
+            "qualityReduction": 0.3
+          },
+          "critical": {
+            "targetFrameRate": 20,
+            "qualityReduction": 0.5
+          }
+        }
+      }
+    },
+    "debugging": {
+      "metalValidation": false,
+      "shaderValidation": false,
+      "gpuFrameCapture": false,
+      "performanceHud": false,
+      "memoryReports": false
+    },
+    "deviceSpecific": {
+      "A17Pro": {
+        "rayTracingEnabled": true,
+        "meshShadersEnabled": true,
+        "maxRenderTargets": 8
+      },
+      "A16Bionic": {
+        "rayTracingEnabled": false,
+        "meshShadersEnabled": true,
+        "maxRenderTargets": 8
+      },
+      "A15Bionic": {
+        "rayTracingEnabled": false,
+        "meshShadersEnabled": false,
+        "maxRenderTargets": 4
+      },
+      "A14Bionic": {
+        "rayTracingEnabled": false,
+        "meshShadersEnabled": false,
+        "maxRenderTargets": 4
+      }
+    }
+  }
+}

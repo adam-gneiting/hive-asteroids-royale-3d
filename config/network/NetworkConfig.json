@@ -1,0 +1,107 @@
+{
+  "networkSettings": {
+    "gameProtocol": {
+      "primaryTransport": "UDP",
+      "fallbackTransport": "TCP",
+      "webTransport": "WebSocket",
+      "port": 7777,
+      "maxPacketSize": 1200,
+      "compressionEnabled": true,
+      "encryptionEnabled": true
+    },
+    "reliableProtocol": {
+      "transport": "TCP",
+      "port": 7778,
+      "keepAliveInterval": 30000,
+      "connectionTimeout": 15000,
+      "maxConnections": 1000
+    },
+    "performance": {
+      "tickRate": 60,
+      "minTickRate": 20,
+      "maxTickRate": 120,
+      "adaptiveTickRate": true,
+      "interpolationTime": 100,
+      "lagCompensationTime": 200
+    },
+    "bandwidth": {
+      "maxBandwidthPerClient": 50000,
+      "adaptiveBandwidth": true,
+      "compressionRatio": 0.7,
+      "prioritySystem": true,
+      "deltaCompression": true
+    },
+    "mobile": {
+      "adaptiveQuality": true,
+      "batteryOptimization": true,
+      "backgroundMode": "minimal",
+      "cellularOptimization": true,
+      "lowDataMode": true
+    },
+    "security": {
+      "encryptionAlgorithm": "ChaCha20-Poly1305",
+      "keyRotationInterval": 3600000,
+      "antiCheatEnabled": true,
+      "rateLimitingEnabled": true,
+      "ddosProtection": true
+    },
+    "regions": [
+      {
+        "name": "North America East",
+        "endpoint": "nae.hivasteroids.com",
+        "location": "Virginia, USA",
+        "priority": 1
+      },
+      {
+        "name": "North America West",
+        "endpoint": "naw.hivasteroids.com",
+        "location": "California, USA",
+        "priority": 2
+      },
+      {
+        "name": "Europe",
+        "endpoint": "eu.hivasteroids.com",
+        "location": "Frankfurt, Germany",
+        "priority": 1
+      },
+      {
+        "name": "Asia Pacific",
+        "endpoint": "ap.hivasteroids.com",
+        "location": "Singapore",
+        "priority": 1
+      }
+    ]
+  },
+  "matchmaking": {
+    "skillBasedMatchmaking": true,
+    "skillRangeExpansion": {
+      "initialRange": 100,
+      "expansionRate": 50,
+      "maxRange": 500,
+      "expansionInterval": 10000
+    },
+    "queueSettings": {
+      "maxWaitTime": 120000,
+      "preferredWaitTime": 30000,
+      "backfillEnabled": true,
+      "aiBotThreshold": 0.6
+    },
+    "lobbySettings": {
+      "maxLobbySize": 8,
+      "minPlayersToStart": 4,
+      "countdownDuration": 15000,
+      "warmupDuration": 5000
+    }
+  },
+  "monitoring": {
+    "metricsCollection": true,
+    "realTimeAnalytics": true,
+    "alertThresholds": {
+      "latency": 100,
+      "packetLoss": 0.05,
+      "bandwidth": 80000,
+      "errorRate": 0.01
+    },
+    "retentionPeriod": 2592000000
+  }
+}

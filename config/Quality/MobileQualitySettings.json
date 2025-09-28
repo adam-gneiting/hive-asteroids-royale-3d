@@ -1,0 +1,128 @@
+{
+  "qualityLevels": [
+    {
+      "name": "Low",
+      "description": "Optimized for older or low-end mobile devices",
+      "settings": {
+        "renderScale": 0.75,
+        "shadowDistance": 25,
+        "shadowResolution": "Low",
+        "shadowCascades": 1,
+        "enablePostProcessing": false,
+        "particleQuality": 0,
+        "textureQuality": "Half",
+        "anisotropicFiltering": "Disabled",
+        "antiAliasing": "Disabled",
+        "vSyncCount": 0,
+        "lodBias": 0.7,
+        "maximumLODLevel": 1
+      },
+      "urpSettings": {
+        "renderScale": 0.75,
+        "upscalingFilter": "Linear",
+        "fsrOverrideSharpness": false,
+        "fsrSharpness": 0.92,
+        "mainLightShadowmapResolution": 512,
+        "additionalLightsShadowmapResolution": 256,
+        "enableLightLayers": false,
+        "enableProbeVolumeSupport": false
+      }
+    },
+    {
+      "name": "Medium",
+      "description": "Balanced settings for most mobile devices",
+      "settings": {
+        "renderScale": 1.0,
+        "shadowDistance": 50,
+        "shadowResolution": "Medium",
+        "shadowCascades": 2,
+        "enablePostProcessing": true,
+        "particleQuality": 1,
+        "textureQuality": "Full",
+        "anisotropicFiltering": "PerTexture",
+        "antiAliasing": "2x",
+        "vSyncCount": 1,
+        "lodBias": 1.0,
+        "maximumLODLevel": 0
+      },
+      "urpSettings": {
+        "renderScale": 1.0,
+        "upscalingFilter": "Auto",
+        "fsrOverrideSharpness": false,
+        "fsrSharpness": 0.92,
+        "mainLightShadowmapResolution": 1024,
+        "additionalLightsShadowmapResolution": 512,
+        "enableLightLayers": false,
+        "enableProbeVolumeSupport": false
+      }
+    },
+    {
+      "name": "High",
+      "description": "High quality settings for premium mobile devices",
+      "settings": {
+        "renderScale": 1.0,
+        "shadowDistance": 75,
+        "shadowResolution": "High",
+        "shadowCascades": 4,
+        "enablePostProcessing": true,
+        "particleQuality": 2,
+        "textureQuality": "Full",
+        "anisotropicFiltering": "ForceEnable",
+        "antiAliasing": "4x",
+        "vSyncCount": 1,
+        "lodBias": 1.5,
+        "maximumLODLevel": 0
+      },
+      "urpSettings": {
+        "renderScale": 1.0,
+        "upscalingFilter": "Auto",
+        "fsrOverrideSharpness": true,
+        "fsrSharpness": 1.0,
+        "mainLightShadowmapResolution": 2048,
+        "additionalLightsShadowmapResolution": 1024,
+        "enableLightLayers": true,
+        "enableProbeVolumeSupport": true
+      }
+    }
+  ],
+  "deviceProfiles": {
+    "lowEnd": {
+      "criteria": {
+        "maxSystemMemory": 3000,
+        "maxGraphicsMemory": 1000,
+        "maxProcessorCount": 4
+      },
+      "defaultQuality": "Low",
+      "adaptivePerformance": true
+    },
+    "midRange": {
+      "criteria": {
+        "maxSystemMemory": 6000,
+        "maxGraphicsMemory": 2000,
+        "maxProcessorCount": 8
+      },
+      "defaultQuality": "Medium",
+      "adaptivePerformance": true
+    },
+    "highEnd": {
+      "criteria": {
+        "minSystemMemory": 6000,
+        "minGraphicsMemory": 2000,
+        "minProcessorCount": 8
+      },
+      "defaultQuality": "High",
+      "adaptivePerformance": false
+    }
+  },
+  "optimizations": {
+    "enableGPUInstancing": true,
+    "enableSRPBatcher": true,
+    "enableDynamicBatching": false,
+    "enableStaticBatching": true,
+    "stripUnusedMeshComponents": true,
+    "optimizeMeshData": true,
+    "vertexChannelCompressionMask": 4054,
+    "lightmapStreamingEnabled": true,
+    "lightmapStreamingPriority": 0
+  }
+}

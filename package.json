@@ -1,0 +1,88 @@
+{
+  "name": "hive-asteroids-royal-3d",
+  "version": "1.0.0",
+  "description": "3D space shooter mobile game built with Unity",
+  "main": "index.js",
+  "scripts": {
+    "build": "node tools/scripts/build.js",
+    "build:ios": "node tools/scripts/build-ios.js",
+    "build:android": "node tools/scripts/build-android.js",
+    "build:webgl": "node tools/scripts/build-webgl.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "node tools/scripts/test-unit.js",
+    "test:integration": "node tools/scripts/test-integration.js",
+    "test:performance": "node tools/scripts/test-performance.js",
+    "optimize:assets": "node tools/scripts/optimize-assets.js",
+    "optimize:textures": "node tools/scripts/optimize-textures.js",
+    "optimize:audio": "node tools/scripts/optimize-audio.js",
+    "deploy:staging": "node tools/scripts/deploy-staging.js",
+    "deploy:production": "node tools/scripts/deploy-production.js",
+    "analytics:setup": "node tools/scripts/analytics-setup.js",
+    "performance:monitor": "node tools/scripts/performance-monitor.js",
+    "lint": "eslint tools/scripts/**/*.js",
+    "typecheck": "tsc --noEmit",
+    "dev:setup": "node tools/scripts/dev-setup.js",
+    "env:setup": "node tools/scripts/env-setup.js",
+    "hooks:install": "node tools/scripts/install-hooks.js",
+    "precommit": "npm run lint && npm run test:unit",
+    "sparc:modes": "npx claude-flow sparc modes",
+    "sparc:run": "npx claude-flow sparc run",
+    "sparc:tdd": "npx claude-flow sparc tdd",
+    "sparc:batch": "npx claude-flow sparc batch",
+    "sparc:pipeline": "npx claude-flow sparc pipeline"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/hive-asteroids-royal-3d.git"
+  },
+  "keywords": [
+    "unity",
+    "mobile",
+    "game",
+    "3d",
+    "asteroids",
+    "space-shooter",
+    "ios",
+    "android",
+    "webgl"
+  ],
+  "author": "Your Development Team",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-org/hive-asteroids-royal-3d/issues"
+  },
+  "homepage": "https://github.com/your-org/hive-asteroids-royal-3d#readme",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "eslint": "^8.55.0",
+    "typescript": "^5.3.2",
+    "sharp": "^0.32.6",
+    "imagemin": "^8.0.1",
+    "imagemin-pngquant": "^9.0.2",
+    "imagemin-mozjpeg": "^10.0.0",
+    "ffmpeg-static": "^5.2.0",
+    "node-fetch": "^3.3.2",
+    "chalk": "^5.3.0",
+    "inquirer": "^9.2.12",
+    "dotenv": "^16.3.1",
+    "cross-env": "^7.0.3",
+    "rimraf": "^5.0.5",
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "compression": "^1.7.4"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "textureOptimizationSettings": {
+    "version": "1.0.0",
+    "platformTargets": {
+      "iOS": {
+        "primaryCompression": "ASTC",
+        "fallbackCompression": "PVRTC",
+        "astcBlockSize": "6x6",
+        "quality": "Normal",
+        "generateMipmaps": true,
+        "maxTextureSize": 2048,
+        "compressionQuality": 50
+      },
+      "Android": {
+        "primaryCompression": "ETC2",
+        "fallbackCompression": "DXT",
+        "quality": "Normal",
+        "generateMipmaps": true,
+        "maxTextureSize": 2048,
+        "compressionQuality": 50
+      },
+      "WebGL": {
+        "primaryCompression": "DXT",
+        "fallbackCompression": "Uncompressed",
+        "quality": "Normal",
+        "generateMipmaps": true,
+        "maxTextureSize": 1024,
+        "compressionQuality": 75
+      }
+    },
+    "textureCategories": {
+      "Albedo": {
+        "description": "Base color textures for materials",
+        "sRGB": true,
+        "alphaHandling": "Auto",
+        "mipmaps": true,
+        "streaming": true,
+        "qualityLevels": {
+          "Ultra": { "maxSize": 2048, "compression": "High" },
+          "High": { "maxSize": 1024, "compression": "Normal" },
+          "Medium": { "maxSize": 512, "compression": "Normal" },
+          "Low": { "maxSize": 256, "compression": "Low" },
+          "VeryLow": { "maxSize": 128, "compression": "Low" }
+        }
+      },
+      "Normal": {
+        "description": "Normal maps for surface detail",
+        "sRGB": false,
+        "alphaHandling": "Ignore",
+        "mipmaps": true,
+        "streaming": true,
+        "specialCompression": {
+          "iOS": "ASTC_Normal",
+          "Android": "ETC2_Normal"
+        },
+        "qualityLevels": {
+          "Ultra": { "maxSize": 1024, "compression": "High" },
+          "High": { "maxSize": 1024, "compression": "Normal" },
+          "Medium": { "maxSize": 512, "compression": "Normal" },
+          "Low": { "maxSize": 256, "compression": "Low" },
+          "VeryLow": { "maxSize": 128, "compression": "Low" }
+        }
+      },
+      "Metallic": {
+        "description": "Metallic/Roughness/AO packed textures",
+        "sRGB": false,
+        "alphaHandling": "Auto",
+        "mipmaps": true,
+        "streaming": true,
+        "channelPacking": {
+          "R": "Metallic",
+          "G": "Occlusion",
+          "B": "Detail",
+          "A": "Smoothness"
+        },
+        "qualityLevels": {
+          "Ultra": { "maxSize": 1024, "compression": "High" },
+          "High": { "maxSize": 512, "compression": "Normal" },
+          "Medium": { "maxSize": 512, "compression": "Normal" },
+          "Low": { "maxSize": 256, "compression": "Low" },
+          "VeryLow": { "maxSize": 128, "compression": "Low" }
+        }
+      },
+      "Emission": {
+        "description": "Emissive textures for glowing effects",
+        "sRGB": false,
+        "alphaHandling": "Auto",
+        "mipmaps": true,
+        "streaming": false,
+        "hdr": true,
+        "qualityLevels": {
+          "Ultra": { "maxSize": 1024, "compression": "High" },
+          "High": { "maxSize": 512, "compression": "Normal" },
+          "Medium": { "maxSize": 256, "compression": "Normal" },
+          "Low": { "maxSize": 256, "compression": "Low" },
+          "VeryLow": { "maxSize": 128, "compression": "Low" }
+        }
+      },
+      "UI": {
+        "description": "User interface textures",
+        "sRGB": true,
+        "alphaHandling": "Auto",
+        "mipmaps": false,
+        "streaming": false,
+        "crispEdges": true,
+        "qualityLevels": {
+          "Ultra": { "maxSize": 512, "compression": "High" },
+          "High": { "maxSize": 512, "compression": "Normal" },
+          "Medium": { "maxSize": 256, "compression": "Normal" },
+          "Low": { "maxSize": 256, "compression": "Low" },
+          "VeryLow": { "maxSize": 128, "compression": "Low" }
+        }
+      },
+      "Environment": {
+        "description": "Skybox and environment textures",
+        "sRGB": true,
+        "alphaHandling": "Ignore",
+        "mipmaps": true,
+        "streaming": true,
+        "hdr": false,
+        "qualityLevels": {
+          "Ultra": { "maxSize": 2048, "compression": "High" },
+          "High": { "maxSize": 1024, "compression": "Normal" },
+          "Medium": { "maxSize": 512, "compression": "Normal" },
+          "Low": { "maxSize": 256, "compression": "Low" },
+          "VeryLow": { "maxSize": 256, "compression": "Low" }
+        }
+      },
+      "VFX": {
+        "description": "Particle and visual effects textures",
+        "sRGB": false,
+        "alphaHandling": "Auto",
+        "mipmaps": true,
+        "streaming": false,
+        "additiveBlending": true,
+        "qualityLevels": {
+          "Ultra": { "maxSize": 512, "compression": "High" },
+          "High": { "maxSize": 256, "compression": "Normal" },
+          "Medium": { "maxSize": 256, "compression": "Normal" },
+          "Low": { "maxSize": 128, "compression": "Low" },
+          "VeryLow": { "maxSize": 64, "compression": "Low" }
+        }
+      }
+    },
+    "atlasing": {
+      "enabled": true,
+      "maxAtlasSize": 2048,
+      "padding": 2,
+      "categories": {
+        "UI": {
+          "atlasSize": 1024,
+          "padding": 1,
+          "powerOfTwo": true
+        },
+        "VFX": {
+          "atlasSize": 512,
+          "padding": 2,
+          "powerOfTwo": true
+        },
+        "SmallDetails": {
+          "atlasSize": 1024,
+          "padding": 2,
+          "powerOfTwo": true
+        }
+      }
+    },
+    "streaming": {
+      "enabled": true,
+      "memoryBudget": 512,
+      "loadingRadius": 100,
+      "qualityBias": 1.0,
+      "mipmapBias": 0.0,
+      "discardUnusedMips": true,
+      "preloadRadius": 50
+    },
+    "memoryOptimization": {
+      "crunchCompression": {
+        "enabled": true,
+        "quality": 50,
+        "excludeCategories": ["Normal", "VFX"]
+      },
+      "readWriteEnabled": false,
+      "generateMipMaps": true,
+      "mipmapFiltering": "Kaiser",
+      "fadeOutMipmaps": false,
+      "borderMipmaps": false,
+      "preserveCoverage": false,
+      "alphaTestReferenceValue": 0.5
+    },
+    "compressionSettings": {
+      "ASTC": {
+        "blockSizes": {
+          "best": "4x4",
+          "balanced": "6x6",
+          "fast": "8x8"
+        },
+        "qualitySettings": {
+          "High": { "blockSize": "4x4", "quality": "best" },
+          "Normal": { "blockSize": "6x6", "quality": "balanced" },
+          "Low": { "blockSize": "8x8", "quality": "fast" }
+        }
+      },
+      "ETC2": {
+        "qualitySettings": {
+          "High": { "quality": "best" },
+          "Normal": { "quality": "balanced" },
+          "Low": { "quality": "fast" }
+        }
+      },
+      "PVRTC": {
+        "qualitySettings": {
+          "High": { "bpp": 4, "quality": "best" },
+          "Normal": { "bpp": 4, "quality": "normal" },
+          "Low": { "bpp": 2, "quality": "fast" }
+        }
+      }
+    },
+    "automation": {
+      "autoDetectCategory": true,
+      "autoSetPlatformSettings": true,
+      "autoGenerateAtlases": true,
+      "validateOnImport": true,
+      "reportOptimizations": true
+    },
+    "validation": {
+      "maxTextureSizeWarning": 2048,
+      "uncompressedTextureWarning": true,
+      "missingMipmapsWarning": true,
+      "incorrectFormatWarning": true,
+      "performanceImpactThreshold": 10
+    },
+    "reporting": {
+      "generateOptimizationReport": true,
+      "memoryUsageTracking": true,
+      "compressionEfficiencyMetrics": true,
+      "loadingTimeAnalysis": true
+    }
+  }
+}

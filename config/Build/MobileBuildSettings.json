@@ -1,0 +1,36 @@
+{
+  "projectName": "HiveAsteroidsRoyale3D",
+  "bundleIdentifier": "com.hive.asteroidsroyale3d",
+  "version": "1.0.0",
+  "buildNumber": 1,
+  "platforms": {
+    "iOS": {
+      "targetDevice": "Universal",
+      "minimumVersion": "12.0",
+      "architectures": ["ARM64"],
+      "compressionFormat": "ASTC",
+      "scriptingBackend": "IL2CPP",
+      "optimizationLevel": "Speed",
+      "stripEngineCode": true,
+      "managedCodeStripping": "High"
+    },
+    "Android": {
+      "targetArchitectures": ["ARM64", "ARMv7"],
+      "minimumAPILevel": 21,
+      "targetAPILevel": 33,
+      "compressionFormat": "ETC2",
+      "scriptingBackend": "IL2CPP",
+      "keystorePath": "",
+      "useAPKExpansionFiles": false,
+      "buildAppBundle": true
+    }
+  },
+  "optimizations": {
+    "enableGraphicsJobs": true,
+    "prebakeCollisionMeshes": true,
+    "preloadedAssets": [],
+    "strippingLevel": "StripAssemblies",
+    "managedCodeStripping": "High",
+    "vertexChannelCompressionMask": 4054
+  }
+}

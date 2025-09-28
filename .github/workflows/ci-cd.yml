@@ -1,0 +1,290 @@
+name: CI/CD Pipeline - Mobile Build & Deploy
+
+on:
+  push:
+    branches: [main, develop, feature/*]
+  pull_request:
+    branches: [main, develop]
+  release:
+    types: [published]
+
+env:
+  UNITY_VERSION: 2023.2.20f1
+  UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+  NODE_VERSION: '18'
+
+jobs:
+  # Code Quality & Testing
+  quality-check:
+    name: Code Quality & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Linting
+        run: npm run lint
+
+      - name: Type Checking
+        run: npm run typecheck
+
+      - name: Run Unit Tests
+        run: npm run test:unit
+
+      - name: Upload Test Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: tests/results/
+          retention-days: 30
+
+  # Unity Build Matrix
+  unity-build:
+    name: Unity Build (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    needs: quality-check
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: iOS
+            os: macos-latest
+            build-target: iOS
+            artifact-name: ios-build
+          - platform: Android
+            os: ubuntu-latest
+            build-target: Android
+            artifact-name: android-build
+          - platform: WebGL
+            os: ubuntu-latest
+            build-target: WebGL
+            artifact-name: webgl-build
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Setup Unity Cache
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-${{ matrix.platform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-${{ matrix.platform }}-
+            Library-
+
+      - name: Setup Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: .
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: ${{ matrix.build-target }}
+          buildName: HiveAsteroidsRoyal3D
+          buildsPath: Builds
+          allowDirtyBuild: true
+
+      - name: Optimize Assets (Post-Build)
+        if: matrix.platform != 'iOS'
+        run: |
+          npm run optimize:assets
+          npm run optimize:textures
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact-name }}
+          path: Builds/${{ matrix.platform }}/
+          retention-days: 7
+
+  # iOS Specific Steps
+  ios-post-build:
+    name: iOS Post-Processing
+    runs-on: macos-latest
+    needs: unity-build
+    if: github.ref == 'refs/heads/main' || github.event_name == 'release'
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download iOS Build
+        uses: actions/download-artifact@v4
+        with:
+          name: ios-build
+          path: Builds/iOS/
+
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Build iOS App
+        run: |
+          cd Builds/iOS
+          xcodebuild -scheme Unity-iPhone -configuration Release -destination generic/platform=iOS -archivePath HiveAsteroidsRoyal3D.xcarchive archive
+          xcodebuild -exportArchive -archivePath HiveAsteroidsRoyal3D.xcarchive -exportPath . -exportOptionsPlist ../../config/build/ExportOptions.plist
+
+      - name: Upload to TestFlight
+        if: github.event_name == 'release'
+        env:
+          APP_STORE_CONNECT_API_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
+        run: |
+          xcrun altool --upload-app --type ios --file HiveAsteroidsRoyal3D.ipa --apiKey $APP_STORE_CONNECT_API_KEY
+
+  # Android Specific Steps
+  android-post-build:
+    name: Android Post-Processing
+    runs-on: ubuntu-latest
+    needs: unity-build
+    if: github.ref == 'refs/heads/main' || github.event_name == 'release'
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download Android Build
+        uses: actions/download-artifact@v4
+        with:
+          name: android-build
+          path: Builds/Android/
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '11'
+
+      - name: Sign Android APK
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE" | base64 -d > keystore.jks
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore keystore.jks -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" Builds/Android/HiveAsteroidsRoyal3D.apk "$KEY_ALIAS"
+
+      - name: Build Android App Bundle
+        run: |
+          cd Builds/Android
+          bundletool build-bundle --modules=HiveAsteroidsRoyal3D.aab --output=HiveAsteroidsRoyal3D.aab
+
+      - name: Upload to Google Play
+        if: github.event_name == 'release'
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+        run: |
+          echo "$GOOGLE_PLAY_SERVICE_ACCOUNT" > service-account.json
+          # Use Google Play Developer API to upload
+
+  # Performance Testing
+  performance-test:
+    name: Performance Testing
+    runs-on: ubuntu-latest
+    needs: unity-build
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Performance Tests
+        run: npm run test:performance
+
+      - name: Performance Monitoring
+        run: npm run performance:monitor
+
+      - name: Upload Performance Reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-reports
+          path: performance-reports/
+          retention-days: 30
+
+  # Deployment
+  deploy:
+    name: Deploy to Environment
+    runs-on: ubuntu-latest
+    needs: [ios-post-build, android-post-build, performance-test]
+    if: github.ref == 'refs/heads/main' || github.event_name == 'release'
+
+    environment:
+      name: ${{ github.event_name == 'release' && 'production' || 'staging' }}
+      url: ${{ steps.deploy.outputs.url }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Deploy to Staging
+        if: github.ref == 'refs/heads/main'
+        id: deploy-staging
+        run: npm run deploy:staging
+
+      - name: Deploy to Production
+        if: github.event_name == 'release'
+        id: deploy-production
+        run: npm run deploy:production
+
+      - name: Setup Analytics
+        run: npm run analytics:setup
+
+  # Notification
+  notify:
+    name: Send Notifications
+    runs-on: ubuntu-latest
+    needs: [deploy]
+    if: always()
+
+    steps:
+      - name: Notify Slack
+        uses: 8398a7/action-slack@v3
+        if: always()
+        with:
+          status: ${{ job.status }}
+          channel: '#dev-notifications'
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+
+      - name: Update Status Badge
+        run: |
+          echo "Build Status: ${{ job.status }}" > build-status.txt

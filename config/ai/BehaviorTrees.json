@@ -1,0 +1,246 @@
+{
+  "behaviorTrees": {
+    "masterTree": {
+      "name": "AI_Master_Behavior_Tree",
+      "description": "Root behavior tree that orchestrates all AI decision making",
+      "rootNode": {
+        "type": "selector",
+        "name": "MasterSelector",
+        "children": [
+          {
+            "type": "sequence",
+            "name": "EmergencyResponse",
+            "condition": "health < 20 || ammo < 5",
+            "children": [
+              {
+                "type": "action",
+                "name": "EvaluateRetreat",
+                "script": "ThreatAssessment.EvaluateRetreat"
+              },
+              {
+                "type": "selector",
+                "name": "EmergencyAction",
+                "children": [
+                  {
+                    "type": "action",
+                    "name": "FindHealthPowerUp",
+                    "condition": "health < 20",
+                    "script": "ResourceManager.FindNearestHealth"
+                  },
+                  {
+                    "type": "action",
+                    "name": "FindAmmoPowerUp",
+                    "condition": "ammo < 5",
+                    "script": "ResourceManager.FindNearestAmmo"
+                  },
+                  {
+                    "type": "action",
+                    "name": "Retreat",
+                    "script": "MovementController.ExecuteRetreat"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "sequence",
+            "name": "CombatEngagement",
+            "condition": "hasValidTarget && inCombatRange",
+            "children": [
+              {
+                "type": "action",
+                "name": "AssessThreats",
+                "script": "ThreatAssessment.EvaluateThreats"
+              },
+              {
+                "type": "action",
+                "name": "SelectOptimalTarget",
+                "script": "TargetSelection.SelectBestTarget"
+              },
+              {
+                "type": "parallel",
+                "name": "CombatActions",
+                "policy": "RequireAll",
+                "children": [
+                  {
+                    "type": "action",
+                    "name": "AimAndShoot",
+                    "script": "WeaponSystem.EngageTarget"
+                  },
+                  {
+                    "type": "action",
+                    "name": "EvasiveManeuvers",
+                    "script": "MovementController.ExecuteEvasion"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "sequence",
+            "name": "ResourceGathering",
+            "condition": "!inCombat && needsResources",
+            "children": [
+              {
+                "type": "action",
+                "name": "EvaluateResourceNeeds",
+                "script": "ResourceManager.EvaluateNeeds"
+              },
+              {
+                "type": "action",
+                "name": "FindOptimalResource",
+                "script": "ResourceManager.FindOptimalPowerUp"
+              },
+              {
+                "type": "action",
+                "name": "NavigateToResource",
+                "script": "MovementController.NavigateToTarget"
+              }
+            ]
+          },
+          {
+            "type": "sequence",
+            "name": "StrategicPositioning",
+            "condition": "!inCombat && !needsResources",
+            "children": [
+              {
+                "type": "action",
+                "name": "AnalyzeMapControl",
+                "script": "StrategicAnalysis.AnalyzeMapState"
+              },
+              {
+                "type": "action",
+                "name": "FindStrategicPosition",
+                "script": "PositionalAnalysis.FindOptimalPosition"
+              },
+              {
+                "type": "action",
+                "name": "MoveToPosition",
+                "script": "MovementController.NavigateToPosition"
+              }
+            ]
+          },
+          {
+            "type": "action",
+            "name": "DefaultPatrol",
+            "script": "MovementController.ExecutePatrol"
+          }
+        ]
+      }
+    },
+    "difficultySpecific": {
+      "rookie": {
+        "reactionDelayMs": 800,
+        "decisionComplexity": "simple",
+        "maxLookaheadSteps": 2,
+        "errorProbability": 0.35,
+        "behaviorModifiers": {
+          "predictableMovement": 0.8,
+          "basicTargeting": true,
+          "noAdvancedTactics": true
+        }
+      },
+      "veteran": {
+        "reactionDelayMs": 500,
+        "decisionComplexity": "intermediate",
+        "maxLookaheadSteps": 4,
+        "errorProbability": 0.2,
+        "behaviorModifiers": {
+          "predictableMovement": 0.6,
+          "leadTargeting": true,
+          "basicTactics": true
+        }
+      },
+      "ace": {
+        "reactionDelayMs": 300,
+        "decisionComplexity": "advanced",
+        "maxLookaheadSteps": 6,
+        "errorProbability": 0.1,
+        "behaviorModifiers": {
+          "predictableMovement": 0.4,
+          "advancedTargeting": true,
+          "tacticalawareness": true
+        }
+      },
+      "legend": {
+        "reactionDelayMs": 150,
+        "decisionComplexity": "masterful",
+        "maxLookaheadSteps": 8,
+        "errorProbability": 0.05,
+        "behaviorModifiers": {
+          "predictableMovement": 0.2,
+          "perfectTargeting": true,
+          "masterTactics": true
+        }
+      }
+    }
+  },
+  "stateDefinitions": {
+    "states": {
+      "idle": {
+        "description": "Bot is not engaged in any specific activity",
+        "allowedTransitions": ["patrolling", "investigating", "engaging"]
+      },
+      "patrolling": {
+        "description": "Bot is moving through predefined patrol routes",
+        "allowedTransitions": ["idle", "investigating", "engaging", "gathering"]
+      },
+      "investigating": {
+        "description": "Bot is checking a point of interest",
+        "allowedTransitions": ["idle", "patrolling", "engaging"]
+      },
+      "engaging": {
+        "description": "Bot is actively in combat",
+        "allowedTransitions": ["retreating", "pursuing", "idle"]
+      },
+      "retreating": {
+        "description": "Bot is withdrawing from combat",
+        "allowedTransitions": ["idle", "gathering", "patrolling"]
+      },
+      "pursuing": {
+        "description": "Bot is chasing a target",
+        "allowedTransitions": ["engaging", "idle", "patrolling"]
+      },
+      "gathering": {
+        "description": "Bot is collecting resources/power-ups",
+        "allowedTransitions": ["idle", "patrolling", "engaging"]
+      }
+    },
+    "transitionRules": {
+      "healthThreshold": 30,
+      "ammoThreshold": 10,
+      "threatDistance": 100,
+      "resourceDistance": 150,
+      "engagementCooldown": 5.0
+    }
+  },
+  "neuralPatterns": {
+    "enabled": true,
+    "patternTypes": {
+      "movement": {
+        "inputNodes": 12,
+        "hiddenLayers": [16, 8],
+        "outputNodes": 4,
+        "activationFunction": "relu"
+      },
+      "targeting": {
+        "inputNodes": 8,
+        "hiddenLayers": [12, 6],
+        "outputNodes": 3,
+        "activationFunction": "sigmoid"
+      },
+      "strategy": {
+        "inputNodes": 15,
+        "hiddenLayers": [20, 10],
+        "outputNodes": 5,
+        "activationFunction": "tanh"
+      }
+    },
+    "trainingConfig": {
+      "learningRate": 0.001,
+      "batchSize": 32,
+      "epochs": 100,
+      "validationSplit": 0.2
+    }
+  }
+}

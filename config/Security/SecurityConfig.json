@@ -1,0 +1,332 @@
+{
+  "security": {
+    "version": "1.0.0",
+    "environment": "production",
+    "lastUpdated": "2024-01-15T00:00:00Z",
+
+    "antiCheat": {
+      "enabled": true,
+      "serverSideValidation": true,
+      "statisticalAnalysis": {
+        "enabled": true,
+        "threshold": 3.0,
+        "windowSize": 10000,
+        "sampleSize": 100
+      },
+      "movementValidation": {
+        "maxSpeed": 100,
+        "maxAcceleration": 50,
+        "teleportationThreshold": 1.5
+      },
+      "actionRateLimiting": {
+        "maxActionsPerSecond": 20,
+        "burstLimit": 30,
+        "windowMs": 1000
+      },
+      "resourceValidation": {
+        "maxResourceGain": {
+          "coins": 100,
+          "gems": 10,
+          "experience": 500
+        },
+        "validSources": [
+          "asteroid_destruction",
+          "enemy_defeat",
+          "mission_completion",
+          "daily_reward"
+        ]
+      },
+      "violationThresholds": {
+        "warning": 3,
+        "suspension": 5,
+        "ban": 1
+      },
+      "suspensionDuration": {
+        "first": 3600000,
+        "second": 86400000,
+        "third": 604800000
+      }
+    },
+
+    "networkSecurity": {
+      "tls": {
+        "version": "1.3",
+        "cipherSuites": [
+          "TLS_AES_256_GCM_SHA384",
+          "TLS_CHACHA20_POLY1305_SHA256",
+          "TLS_AES_128_GCM_SHA256"
+        ],
+        "sessionTimeout": 300,
+        "ticketLifetime": 86400
+      },
+      "certificatePinning": {
+        "enabled": true,
+        "pins": [
+          "sha256/YLh1dUR9y6Kja30RrAn7JKnbQG/uEtLMkBgFF2Fuihg=",
+          "sha256/Vjs8r4z+80wjNcr1YKepWQboSIRi63WsWXhIMN+eWys="
+        ],
+        "backupPins": [
+          "sha256/C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M="
+        ],
+        "includeSubdomains": true,
+        "maxAge": 31536000
+      },
+      "rateLimiting": {
+        "enabled": true,
+        "global": {
+          "windowMs": 60000,
+          "maxRequests": 1000,
+          "message": "Too many requests, please try again later"
+        },
+        "perIP": {
+          "windowMs": 60000,
+          "maxRequests": 100,
+          "burstLimit": 20
+        },
+        "perSession": {
+          "windowMs": 60000,
+          "maxRequests": 200
+        }
+      },
+      "ddosProtection": {
+        "enabled": true,
+        "provider": "cloudflare",
+        "thresholds": {
+          "requestsPerSecond": 50,
+          "connectionsPerIP": 10,
+          "bandwidthMbps": 100,
+          "packetSize": 65536
+        },
+        "mitigation": {
+          "autoBlock": true,
+          "blockDuration": 3600,
+          "whitelist": [
+            "127.0.0.1",
+            "10.0.0.0/8",
+            "172.16.0.0/12",
+            "192.168.0.0/16"
+          ]
+        }
+      },
+      "headers": {
+        "strictTransportSecurity": {
+          "maxAge": 31536000,
+          "includeSubDomains": true,
+          "preload": true
+        },
+        "contentSecurityPolicy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'",
+        "xFrameOptions": "DENY",
+        "xContentTypeOptions": "nosniff",
+        "referrerPolicy": "strict-origin-when-cross-origin"
+      }
+    },
+
+    "dataProtection": {
+      "encryption": {
+        "algorithm": "aes-256-gcm",
+        "keyDerivation": "pbkdf2",
+        "iterations": 100000,
+        "saltLength": 32,
+        "ivLength": 16,
+        "tagLength": 16
+      },
+      "keyManagement": {
+        "rotationInterval": 86400000,
+        "maxKeyAge": 2592000000,
+        "keyVersions": 5
+      },
+      "dataClassification": {
+        "public": ["username", "publicStats", "achievements"],
+        "internal": ["gamePreferences", "sessionData"],
+        "confidential": ["email", "deviceId"],
+        "restricted": ["paymentInfo", "personalDetails"],
+        "secret": ["authTokens", "apiKeys"]
+      },
+      "retention": {
+        "playerData": 31536000000,
+        "gameStats": 94608000000,
+        "auditLogs": 220752000000,
+        "backups": 31536000000
+      },
+      "gdpr": {
+        "enabled": true,
+        "consentRequired": true,
+        "consentExpiry": 63072000000,
+        "dataPortability": true,
+        "rightToErasure": true,
+        "anonymizationDelay": 2592000000
+      },
+      "ccpa": {
+        "enabled": true,
+        "optOutRights": true,
+        "dataTransparency": true,
+        "thirdPartySharing": false
+      }
+    },
+
+    "mobileSecurity": {
+      "rootDetection": {
+        "enabled": true,
+        "strictMode": false,
+        "allowBypass": false,
+        "checks": [
+          "suBinary",
+          "rootApps",
+          "buildTags",
+          "systemProperties",
+          "filePermissions"
+        ],
+        "response": {
+          "detected": "warn",
+          "highConfidence": "restrict",
+          "criticalFeatures": "disable"
+        }
+      },
+      "antiTampering": {
+        "enabled": true,
+        "checksumValidation": true,
+        "runtimeProtection": true,
+        "codeObfuscation": true,
+        "integrityChecks": {
+          "frequency": 300000,
+          "components": ["binary", "resources", "libraries"],
+          "response": "terminate"
+        }
+      },
+      "secureStorage": {
+        "encryption": "aes-256-gcm",
+        "keystore": "android_keystore",
+        "biometricProtection": true,
+        "clearOnTamper": true,
+        "maxFailedAttempts": 3
+      },
+      "biometricAuth": {
+        "enabled": true,
+        "methods": ["fingerprint", "face", "voice"],
+        "fallbackToPin": true,
+        "maxAttempts": 3,
+        "lockoutDuration": 300000
+      },
+      "runtimeProtection": {
+        "debuggerDetection": true,
+        "emulatorDetection": true,
+        "hookingDetection": true,
+        "memoryProtection": true,
+        "response": "terminate"
+      }
+    },
+
+    "authentication": {
+      "multiFactorAuth": {
+        "enabled": true,
+        "required": false,
+        "methods": ["sms", "email", "app", "biometric"],
+        "backupCodes": 10
+      },
+      "sessionManagement": {
+        "timeout": 3600000,
+        "maxConcurrentSessions": 3,
+        "cookieSettings": {
+          "secure": true,
+          "httpOnly": true,
+          "sameSite": "strict"
+        }
+      },
+      "passwordPolicy": {
+        "minLength": 8,
+        "requireUppercase": true,
+        "requireLowercase": true,
+        "requireNumbers": true,
+        "requireSpecialChars": true,
+        "preventReuse": 5,
+        "maxAge": 7776000000
+      },
+      "accountLockout": {
+        "enabled": true,
+        "maxAttempts": 5,
+        "lockoutDuration": 900000,
+        "progressiveLockout": true
+      }
+    },
+
+    "monitoring": {
+      "securityEvents": {
+        "enabled": true,
+        "realTime": true,
+        "retention": 220752000000,
+        "alerting": {
+          "critical": ["email", "sms", "webhook"],
+          "high": ["email", "webhook"],
+          "medium": ["email"],
+          "low": ["log"]
+        }
+      },
+      "metricsCollection": {
+        "enabled": true,
+        "interval": 60000,
+        "retention": 2592000000,
+        "anonymized": true
+      },
+      "auditLogging": {
+        "enabled": true,
+        "includeUserActions": true,
+        "includeSystemEvents": true,
+        "encryption": true,
+        "tamperProof": true
+      }
+    },
+
+    "incidentResponse": {
+      "enabled": true,
+      "autoResponse": {
+        "criticalThreats": "immediate",
+        "highThreats": "5min",
+        "mediumThreats": "15min"
+      },
+      "escalation": {
+        "levels": ["security_team", "management", "external"],
+        "criteria": {
+          "dataBreach": "immediate",
+          "systemCompromise": "immediate",
+          "massiveCheat": "5min"
+        }
+      },
+      "forensics": {
+        "dataCollection": true,
+        "evidencePreservation": true,
+        "chainOfCustody": true
+      }
+    },
+
+    "compliance": {
+      "standards": ["GDPR", "CCPA", "COPPA", "SOC2", "ISO27001"],
+      "auditing": {
+        "frequency": "quarterly",
+        "external": true,
+        "scope": "full"
+      },
+      "reporting": {
+        "automated": true,
+        "dashboards": true,
+        "compliance_score": true
+      }
+    },
+
+    "backup": {
+      "securityConfigs": {
+        "enabled": true,
+        "frequency": "daily",
+        "retention": 90,
+        "encryption": true,
+        "offsite": true
+      },
+      "keys": {
+        "enabled": true,
+        "frequency": "weekly",
+        "retention": 52,
+        "splitKey": true,
+        "escrow": true
+      }
+    }
+  }
+}

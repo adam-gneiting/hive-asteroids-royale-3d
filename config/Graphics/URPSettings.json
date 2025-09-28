@@ -1,0 +1,136 @@
+{
+  "universalRenderPipelineSettings": {
+    "version": "14.0.8",
+    "renderingPath": "Forward",
+    "configuration": {
+      "colorGrading": {
+        "mode": "LowDynamicRange",
+        "lutSize": 32,
+        "fastTonemapping": true
+      },
+      "lighting": {
+        "mainLightRenderingMode": "PerPixel",
+        "mainLightCastShadows": true,
+        "mainLightShadowmapResolution": 1024,
+        "additionalLightsRenderingMode": "PerPixel",
+        "additionalLightsPerObjectLimit": 8,
+        "additionalLightCastShadows": false,
+        "shadowDistance": 150.0,
+        "shadowCascades": 2,
+        "cascadeSplit1": 0.1,
+        "cascadeSplit2": 0.25,
+        "cascadeSplit3": 0.5
+      },
+      "postProcessing": {
+        "enabled": true,
+        "grading": true,
+        "bloom": true,
+        "filmGrain": false,
+        "chromaticAberration": false,
+        "vignette": false,
+        "motionBlur": false,
+        "screenSpaceAmbientOcclusion": false
+      },
+      "msaa": 2,
+      "renderScale": 1.0,
+      "upscalingFilter": "Auto",
+      "fsrOverrideSharpness": false,
+      "fsrSharpness": 0.92,
+      "hdr": false,
+      "requireDepthTexture": false,
+      "requireOpaqueTexture": false,
+      "opaqueDownsampling": "None",
+      "supportsTerrainHoles": false
+    },
+    "qualityLevels": {
+      "Ultra": {
+        "shadowDistance": 150.0,
+        "shadowCascades": 2,
+        "shadowmapResolution": 2048,
+        "msaa": 4,
+        "renderScale": 1.0,
+        "additionalLightsPerObjectLimit": 8,
+        "textureQuality": "Full",
+        "particleDensity": 1.0,
+        "postProcessingQuality": "High"
+      },
+      "High": {
+        "shadowDistance": 100.0,
+        "shadowCascades": 2,
+        "shadowmapResolution": 1024,
+        "msaa": 2,
+        "renderScale": 1.0,
+        "additionalLightsPerObjectLimit": 6,
+        "textureQuality": "Half",
+        "particleDensity": 0.75,
+        "postProcessingQuality": "Medium"
+      },
+      "Medium": {
+        "shadowDistance": 75.0,
+        "shadowCascades": 1,
+        "shadowmapResolution": 1024,
+        "msaa": 2,
+        "renderScale": 0.9,
+        "additionalLightsPerObjectLimit": 4,
+        "textureQuality": "Quarter",
+        "particleDensity": 0.5,
+        "postProcessingQuality": "Low"
+      },
+      "Low": {
+        "shadowDistance": 50.0,
+        "shadowCascades": 1,
+        "shadowmapResolution": 512,
+        "msaa": 0,
+        "renderScale": 0.8,
+        "additionalLightsPerObjectLimit": 2,
+        "textureQuality": "Eighth",
+        "particleDensity": 0.25,
+        "postProcessingQuality": "VeryLow"
+      },
+      "VeryLow": {
+        "shadowDistance": 0.0,
+        "shadowCascades": 0,
+        "shadowmapResolution": 0,
+        "msaa": 0,
+        "renderScale": 0.7,
+        "additionalLightsPerObjectLimit": 0,
+        "textureQuality": "VeryLow",
+        "particleDensity": 0.1,
+        "postProcessingQuality": "Disabled"
+      }
+    },
+    "platformSpecific": {
+      "iOS": {
+        "metalPerformanceShaders": true,
+        "tileBasedOptimizations": true,
+        "memoryBandwidthOptimization": true,
+        "astcTextureCompression": true,
+        "thermalStateMonitoring": true
+      },
+      "Android": {
+        "vulkanSupport": true,
+        "openGLESFallback": "3.2",
+        "etc2TextureCompression": true,
+        "gpuSpecificOptimizations": {
+          "mali": true,
+          "adreno": true,
+          "powerVR": true
+        },
+        "thermalThrottlingDetection": true
+      }
+    },
+    "srp": {
+      "srpBatcher": true,
+      "gpuResident": true,
+      "dynamicBatching": false,
+      "gpuInstancing": true
+    },
+    "debugging": {
+      "wireframe": false,
+      "overdrawMode": false,
+      "lightingDebugMode": "None",
+      "materialValidationMode": "None",
+      "pixelValidationMode": "None"
+    }
+  }
+}

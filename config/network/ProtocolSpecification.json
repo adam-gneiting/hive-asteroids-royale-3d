@@ -1,0 +1,379 @@
+{
+  "protocolSpecification": {
+    "version": "1.0.0",
+    "name": "Hive Asteroids Network Protocol",
+    "description": "Real-time multiplayer protocol optimized for mobile and desktop platforms",
+
+    "transportLayers": {
+      "primary": {
+        "protocol": "UDP",
+        "port": 7777,
+        "features": [
+          "Low latency",
+          "High frequency updates",
+          "Custom reliability layer",
+          "Packet prioritization"
+        ],
+        "messageTypes": [
+          "GameStateUpdate",
+          "PlayerAction",
+          "ServerEvent",
+          "Heartbeat"
+        ]
+      },
+      "reliable": {
+        "protocol": "TCP",
+        "port": 7778,
+        "features": [
+          "Guaranteed delivery",
+          "Message ordering",
+          "Connection persistence",
+          "Error recovery"
+        ],
+        "messageTypes": [
+          "ChatMessage",
+          "LobbyUpdate",
+          "MatchmakingUpdate",
+          "SystemNotification"
+        ]
+      },
+      "web": {
+        "protocol": "WebSocket",
+        "port": 7779,
+        "features": [
+          "Browser compatibility",
+          "HTTP upgrade",
+          "Bi-directional communication",
+          "Cross-origin support"
+        ],
+        "messageTypes": [
+          "All message types",
+          "Fallback transport"
+        ]
+      }
+    },
+
+    "messageFormat": {
+      "serialization": "Protocol Buffers",
+      "compression": "Delta + LZ4",
+      "encryption": "ChaCha20-Poly1305",
+      "headerSize": 16,
+      "maxPayloadSize": 1184,
+      "totalMaxSize": 1200
+    },
+
+    "packetStructure": {
+      "header": {
+        "size": 16,
+        "fields": [
+          {
+            "name": "protocolVersion",
+            "type": "uint8",
+            "size": 1,
+            "description": "Protocol version identifier"
+          },
+          {
+            "name": "messageType",
+            "type": "uint8",
+            "size": 1,
+            "description": "Type of message contained"
+          },
+          {
+            "name": "sequenceNumber",
+            "type": "uint16",
+            "size": 2,
+            "description": "Packet sequence for ordering"
+          },
+          {
+            "name": "timestamp",
+            "type": "uint64",
+            "size": 8,
+            "description": "UTC timestamp in microseconds"
+          },
+          {
+            "name": "flags",
+            "type": "uint8",
+            "size": 1,
+            "description": "Control flags (ACK, compressed, encrypted)"
+          },
+          {
+            "name": "payloadLength",
+            "type": "uint16",
+            "size": 2,
+            "description": "Length of payload data"
+          },
+          {
+            "name": "checksum",
+            "type": "uint8",
+            "size": 1,
+            "description": "Header checksum"
+          }
+        ]
+      },
+      "payload": {
+        "maxSize": 1184,
+        "compression": "Delta compression + LZ4",
+        "encryption": "ChaCha20-Poly1305 with 12-byte nonce"
+      }
+    },
+
+    "messageTypes": {
+      "GameStateUpdate": {
+        "id": 1,
+        "priority": "High",
+        "frequency": "60Hz",
+        "reliability": "Best effort",
+        "compression": true,
+        "fields": [
+          "playerPositions",
+          "asteroidStates",
+          "projectileStates",
+          "gameMetrics",
+          "environmentState"
+        ]
+      },
+      "PlayerAction": {
+        "id": 2,
+        "priority": "Critical",
+        "frequency": "Variable",
+        "reliability": "Reliable",
+        "compression": false,
+        "fields": [
+          "playerId",
+          "actionType",
+          "inputVector",
+          "timestamp",
+          "clientPredictionId"
+        ]
+      },
+      "ServerEvent": {
+        "id": 3,
+        "priority": "High",
+        "frequency": "Variable",
+        "reliability": "Reliable",
+        "compression": true,
+        "fields": [
+          "eventType",
+          "affectedEntities",
+          "eventData",
+          "timestamp"
+        ]
+      },
+      "Heartbeat": {
+        "id": 4,
+        "priority": "System",
+        "frequency": "1Hz",
+        "reliability": "Best effort",
+        "compression": false,
+        "fields": [
+          "clientTimestamp",
+          "serverTimestamp",
+          "sequenceNumber"
+        ]
+      },
+      "ChatMessage": {
+        "id": 5,
+        "priority": "Low",
+        "frequency": "Variable",
+        "reliability": "Reliable",
+        "compression": true,
+        "transport": "TCP",
+        "fields": [
+          "senderId",
+          "messageText",
+          "timestamp",
+          "messageType"
+        ]
+      }
+    },
+
+    "reliabilityMechanisms": {
+      "acknowledgments": {
+        "enabled": true,
+        "timeout": 200,
+        "maxRetries": 3,
+        "backoffMultiplier": 1.5
+      },
+      "sequencing": {
+        "enabled": true,
+        "bufferSize": 64,
+        "outOfOrderThreshold": 5
+      },
+      "duplicateDetection": {
+        "enabled": true,
+        "windowSize": 128
+      },
+      "packetLossDetection": {
+        "enabled": true,
+        "detectionThreshold": 3,
+        "recoveryMethod": "NACK"
+      }
+    },
+
+    "qosSettings": {
+      "priorityQueues": [
+        {
+          "name": "Critical",
+          "priority": 0,
+          "maxLatency": 16,
+          "messages": ["PlayerAction", "ServerEvent"]
+        },
+        {
+          "name": "High",
+          "priority": 1,
+          "maxLatency": 33,
+          "messages": ["GameStateUpdate"]
+        },
+        {
+          "name": "Normal",
+          "priority": 2,
+          "maxLatency": 100,
+          "messages": ["Heartbeat", "SystemUpdate"]
+        },
+        {
+          "name": "Low",
+          "priority": 3,
+          "maxLatency": 500,
+          "messages": ["ChatMessage", "Analytics"]
+        }
+      ],
+      "bandwidthAllocation": {
+        "critical": 0.4,
+        "high": 0.35,
+        "normal": 0.2,
+        "low": 0.05
+      },
+      "adaptiveScaling": {
+        "enabled": true,
+        "scaleFactors": {
+          "excellent": 1.0,
+          "good": 0.8,
+          "fair": 0.6,
+          "poor": 0.4
+        }
+      }
+    },
+
+    "compressionSettings": {
+      "deltaCompression": {
+        "enabled": true,
+        "baselineFrequency": 10,
+        "maxDeltaAge": 500
+      },
+      "bitPacking": {
+        "enabled": true,
+        "floatPrecision": 16,
+        "positionQuantization": 0.01,
+        "rotationQuantization": 0.001
+      },
+      "huffmanCoding": {
+        "enabled": true,
+        "dynamicTables": true,
+        "tableUpdateFrequency": 1000
+      }
+    },
+
+    "encryptionSettings": {
+      "algorithm": "ChaCha20-Poly1305",
+      "keyLength": 256,
+      "nonceLength": 96,
+      "keyRotation": {
+        "enabled": true,
+        "interval": 3600000,
+        "gracePeriod": 5000
+      },
+      "integrityCheck": {
+        "enabled": true,
+        "algorithm": "Poly1305"
+      }
+    },
+
+    "mobileOptimizations": {
+      "adaptiveTick": {
+        "enabled": true,
+        "minRate": 20,
+        "maxRate": 120,
+        "factors": ["battery", "network", "performance"]
+      },
+      "dataCompression": {
+        "cellularMode": 0.9,
+        "wifiMode": 0.7,
+        "adaptiveMode": true
+      },
+      "backgroundMode": {
+        "enabled": true,
+        "tickRate": 5,
+        "compressionLevel": 0.95,
+        "essentialOnly": true
+      }
+    },
+
+    "lagCompensation": {
+      "rewindBuffer": {
+        "enabled": true,
+        "bufferSize": 1000,
+        "maxRewindTime": 250
+      },
+      "interpolation": {
+        "enabled": true,
+        "interpolationTime": 100,
+        "extrapolationLimit": 50
+      },
+      "hitRegistration": {
+        "serverAuthoritative": true,
+        "clientPrediction": true,
+        "rollbackReconciliation": true
+      }
+    },
+
+    "antiCheatMeasures": {
+      "serverValidation": {
+        "enabled": true,
+        "validateAll": true,
+        "speedHackDetection": true,
+        "teleportDetection": true
+      },
+      "statisticalAnalysis": {
+        "enabled": true,
+        "accuracyThreshold": 0.95,
+        "reactionTimeThreshold": 50,
+        "impossibleMovementDetection": true
+      },
+      "clientIntegrity": {
+        "enabled": true,
+        "codeSignature": true,
+        "memoryProtection": true,
+        "periodicValidation": true
+      }
+    },
+
+    "diagnosticsAndMetrics": {
+      "networkMetrics": [
+        "latency",
+        "jitter",
+        "packetLoss",
+        "bandwidth",
+        "throughput"
+      ],
+      "gameMetrics": [
+        "tickRate",
+        "frameRate",
+        "predictionAccuracy",
+        "rollbackFrequency"
+      ],
+      "mobileMetrics": [
+        "batteryUsage",
+        "dataUsage",
+        "connectionType",
+        "signalStrength"
+      ],
+      "reportingFrequency": 5000,
+      "alertThresholds": {
+        "latency": 100,
+        "packetLoss": 0.05,
+        "jitter": 50,
+        "predictionErrors": 10
+      }
+    }
+  }
+}

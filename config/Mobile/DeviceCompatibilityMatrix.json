@@ -1,0 +1,278 @@
+{
+  "deviceCompatibility": {
+    "ios": {
+      "ultraHigh": {
+        "devices": [
+          "iPhone 15 Pro Max",
+          "iPhone 15 Pro",
+          "iPhone 14 Pro Max",
+          "iPhone 14 Pro",
+          "iPhone 13 Pro Max",
+          "iPhone 13 Pro",
+          "iPad Pro (M2)",
+          "iPad Pro (M1)",
+          "iPad Air (M1)"
+        ],
+        "features": {
+          "metalApi": "Metal 3",
+          "maxTextureSize": 8192,
+          "shadowQuality": "Ultra",
+          "particleCount": 5000,
+          "postProcessing": "Full",
+          "targetFrameRate": 120,
+          "thermalManagement": "Advanced"
+        }
+      },
+      "high": {
+        "devices": [
+          "iPhone 15",
+          "iPhone 15 Plus",
+          "iPhone 14",
+          "iPhone 14 Plus",
+          "iPhone 13",
+          "iPhone 13 mini",
+          "iPhone 12 Pro Max",
+          "iPhone 12 Pro",
+          "iPad (9th gen)",
+          "iPad Air (4th gen)",
+          "iPad mini (6th gen)"
+        ],
+        "features": {
+          "metalApi": "Metal 2",
+          "maxTextureSize": 4096,
+          "shadowQuality": "High",
+          "particleCount": 3000,
+          "postProcessing": "Standard",
+          "targetFrameRate": 60,
+          "thermalManagement": "Standard"
+        }
+      },
+      "medium": {
+        "devices": [
+          "iPhone 12",
+          "iPhone 12 mini",
+          "iPhone 11 Pro Max",
+          "iPhone 11 Pro",
+          "iPhone 11",
+          "iPhone XS Max",
+          "iPhone XS",
+          "iPhone XR",
+          "iPad (8th gen)",
+          "iPad Air (3rd gen)"
+        ],
+        "features": {
+          "metalApi": "Metal 2",
+          "maxTextureSize": 2048,
+          "shadowQuality": "Medium",
+          "particleCount": 2000,
+          "postProcessing": "Limited",
+          "targetFrameRate": 60,
+          "thermalManagement": "Basic"
+        }
+      },
+      "low": {
+        "devices": [
+          "iPhone X",
+          "iPhone 8 Plus",
+          "iPhone 8",
+          "iPhone 7 Plus",
+          "iPhone 7",
+          "iPad (7th gen)",
+          "iPad (6th gen)",
+          "iPad Air 2"
+        ],
+        "features": {
+          "metalApi": "Metal 1",
+          "maxTextureSize": 1024,
+          "shadowQuality": "Low",
+          "particleCount": 1000,
+          "postProcessing": "Disabled",
+          "targetFrameRate": 30,
+          "thermalManagement": "Minimal"
+        }
+      }
+    },
+    "android": {
+      "ultraHigh": {
+        "requirements": {
+          "minRam": 8,
+          "minApi": 30,
+          "vulkanVersion": "1.1",
+          "chipsets": [
+            "Snapdragon 8 Gen 2",
+            "Snapdragon 8 Gen 1",
+            "Exynos 2200",
+            "Google Tensor G2",
+            "MediaTek Dimensity 9000"
+          ]
+        },
+        "examples": [
+          "Samsung Galaxy S23 Ultra",
+          "Samsung Galaxy S23+",
+          "Google Pixel 7 Pro",
+          "OnePlus 11",
+          "Xiaomi 13 Pro"
+        ],
+        "features": {
+          "graphicsApi": "Vulkan 1.1",
+          "maxTextureSize": 8192,
+          "shadowQuality": "Ultra",
+          "particleCount": 5000,
+          "postProcessing": "Full",
+          "targetFrameRate": 120,
+          "hdr": true
+        }
+      },
+      "high": {
+        "requirements": {
+          "minRam": 6,
+          "minApi": 28,
+          "vulkanVersion": "1.0",
+          "chipsets": [
+            "Snapdragon 888",
+            "Snapdragon 865",
+            "Exynos 2100",
+            "Google Tensor",
+            "MediaTek Dimensity 1200"
+          ]
+        },
+        "examples": [
+          "Samsung Galaxy S22",
+          "Google Pixel 6",
+          "OnePlus 9",
+          "Xiaomi Mi 11",
+          "Samsung Galaxy Note 20"
+        ],
+        "features": {
+          "graphicsApi": "Vulkan 1.0",
+          "maxTextureSize": 4096,
+          "shadowQuality": "High",
+          "particleCount": 3000,
+          "postProcessing": "Standard",
+          "targetFrameRate": 90,
+          "hdr": false
+        }
+      },
+      "medium": {
+        "requirements": {
+          "minRam": 4,
+          "minApi": 26,
+          "openglVersion": "3.2",
+          "chipsets": [
+            "Snapdragon 855",
+            "Snapdragon 845",
+            "Exynos 9820",
+            "Kirin 980",
+            "MediaTek Helio G95"
+          ]
+        },
+        "examples": [
+          "Samsung Galaxy S10",
+          "Google Pixel 4",
+          "OnePlus 7",
+          "Huawei P30",
+          "Xiaomi Redmi Note 10 Pro"
+        ],
+        "features": {
+          "graphicsApi": "OpenGL ES 3.2",
+          "maxTextureSize": 2048,
+          "shadowQuality": "Medium",
+          "particleCount": 2000,
+          "postProcessing": "Limited",
+          "targetFrameRate": 60,
+          "hdr": false
+        }
+      },
+      "low": {
+        "requirements": {
+          "minRam": 3,
+          "minApi": 23,
+          "openglVersion": "3.0",
+          "chipsets": [
+            "Snapdragon 660",
+            "Snapdragon 636",
+            "Exynos 8895",
+            "Kirin 659",
+            "MediaTek Helio P60"
+          ]
+        },
+        "examples": [
+          "Samsung Galaxy A52",
+          "Google Pixel 3a",
+          "Xiaomi Redmi Note 9",
+          "Huawei Nova 5T",
+          "Realme 7"
+        ],
+        "features": {
+          "graphicsApi": "OpenGL ES 3.0",
+          "maxTextureSize": 1024,
+          "shadowQuality": "Low",
+          "particleCount": 1000,
+          "postProcessing": "Disabled",
+          "targetFrameRate": 30,
+          "hdr": false
+        }
+      }
+    },
+    "crossPlatform": {
+      "optimization": {
+        "assetBundles": {
+          "ios": "ASTC",
+          "android_vulkan": "ASTC",
+          "android_gles": "ETC2"
+        },
+        "shaderVariants": {
+          "metal": "Metal Shading Language",
+          "vulkan": "SPIR-V",
+          "gles": "GLSL ES"
+        },
+        "audioCompression": {
+          "ios": "AAC",
+          "android": "Vorbis"
+        }
+      },
+      "fallbacks": {
+        "unsupportedDevice": "low",
+        "insufficientMemory": "medium",
+        "thermalThrottling": "auto-reduce",
+        "batteryLow": "power-saving"
+      }
+    }
+  },
+  "testing": {
+    "priorityDevices": {
+      "ios": [
+        "iPhone 15 Pro",
+        "iPhone 14",
+        "iPhone 13",
+        "iPhone 12",
+        "iPhone SE (3rd gen)",
+        "iPad Pro 12.9\" (6th gen)",
+        "iPad Air (5th gen)"
+      ],
+      "android": [
+        "Samsung Galaxy S23",
+        "Google Pixel 7",
+        "OnePlus 11",
+        "Samsung Galaxy A54",
+        "Google Pixel 6a",
+        "Samsung Galaxy Tab S8"
+      ]
+    },
+    "automatedTesting": {
+      "deviceFarms": [
+        "Firebase Test Lab",
+        "AWS Device Farm",
+        "BrowserStack App Live"
+      ],
+      "testCases": [
+        "Performance benchmarks",
+        "Memory leak detection",
+        "Thermal management",
+        "Battery usage",
+        "Network connectivity",
+        "Input responsiveness"
+      ]
+    }
+  }
+}
