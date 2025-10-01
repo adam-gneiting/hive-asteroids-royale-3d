@@ -25,3 +25,11 @@ coordination/orchestration/*
 claude-flow
 # Removed Windows wrapper files per user request
 hive-mind-prompt-*.txt
+
+# Test output files
+coverage/
+test-results/
+*.test-output
+*.log
+junit.xml
+test-report.xml
