@@ -640,3 +640,506 @@ END
 - **Delivery Reliability**: 99.95% for critical events
 - **Queue Processing**: <1ms average latency
 - **Fragmentation Overhead**: <5% additional bandwidth
+
+## 6. Future Extension: Spectator Mode Support
+
+### Overview
+This section defines lightweight extension points for future spectator mode implementation. The design reserves protocol space and establishes interfaces without implementing full functionality.
+
+### 6.1 Reserved Message Type IDs
+
+```
+MESSAGE TYPE REGISTRY:
+
+// Core Game Messages: 0x00-0x7F
+POSITION_UPDATE = 0x01
+STATE_CHANGE = 0x02
+WEAPON_FIRE = 0x03
+COLLISION_EVENT = 0x04
+DAMAGE_EVENT = 0x05
+PLAYER_DEATH = 0x06
+PLAYER_SPAWN = 0x07
+GAME_END = 0x08
+
+// Reserved Spectator Messages: 0x80-0x8F
+SPECTATOR_CONNECT = 0x80          // Spectator connection request
+SPECTATOR_DISCONNECT = 0x81       // Spectator disconnection
+SPECTATOR_CAMERA_SYNC = 0x82      // Camera position/target sync
+SPECTATOR_STATE_REQUEST = 0x83    // Request specific state snapshot
+SPECTATOR_FOLLOW_PLAYER = 0x84    // Follow specific player
+SPECTATOR_FREECAM_MODE = 0x85     // Free camera control mode
+SPECTATOR_SETTINGS_UPDATE = 0x86  // Update spectator preferences
+SPECTATOR_METADATA = 0x87         // Spectator count, viewer info
+
+// Reserved for future spectator features: 0x88-0x8F
+```
+
+### 6.2 Spectator Connection Protocol
+
+```
+INTERFACE: SpectatorConnectionManager
+
+ALGORITHM: HandleSpectatorConnection
+INPUT: connectionRequest (SpectatorConnectionRequest)
+OUTPUT: connectionHandle (SpectatorHandle) or error
+
+CONSTANTS:
+    MAX_SPECTATORS_PER_SESSION = 100
+    SPECTATOR_BANDWIDTH_LIMIT = 50000  // 50KB/s per spectator
+    SPECTATOR_UPDATE_RATE = 20         // Hz (reduced from player 60Hz)
+    SPECTATOR_PRIORITY = LOW_PRIORITY   // Lower than active players
+
+DATA STRUCTURES:
+    SpectatorConnectionRequest:
+        spectatorId: SpectatorId
+        desiredQuality: QualityLevel  // LOW, MEDIUM, HIGH
+        followPlayerId: PlayerId (optional)
+        requestedFeatures: BitField
+
+    SpectatorHandle:
+        spectatorId: SpectatorId
+        connectionType: ConnectionType  // LIGHTWEIGHT
+        updateRate: float
+        compressionLevel: integer
+        activeFeatures: BitField
+        bandwidthLimit: integer
+
+    SpectatorState:
+        cameraPosition: Vector3
+        cameraTarget: Vector3 or EntityId
+        viewMode: ViewMode  // FOLLOW_PLAYER, FREE_CAM, OVERVIEW
+        qualitySettings: QualityPreferences
+
+BEGIN
+    // Validate spectator capacity
+    IF GetActiveSpectatorCount() >= MAX_SPECTATORS_PER_SESSION THEN
+        RETURN error("Spectator capacity reached")
+    END IF
+
+    // Create lightweight spectator handle
+    handle ← CreateSpectatorHandle()
+    handle.spectatorId ← connectionRequest.spectatorId
+    handle.connectionType ← LIGHTWEIGHT
+    handle.updateRate ← SPECTATOR_UPDATE_RATE
+    handle.compressionLevel ← 8  // High compression for spectators
+    handle.bandwidthLimit ← SPECTATOR_BANDWIDTH_LIMIT
+
+    // Configure features based on requested quality
+    handle.activeFeatures ← ConfigureSpectatorFeatures(
+        connectionRequest.desiredQuality,
+        connectionRequest.requestedFeatures
+    )
+
+    // Initialize spectator state
+    spectatorState ← CreateSpectatorState()
+    IF connectionRequest.followPlayerId is not null THEN
+        spectatorState.viewMode ← FOLLOW_PLAYER
+        spectatorState.cameraTarget ← connectionRequest.followPlayerId
+    ELSE
+        spectatorState.viewMode ← OVERVIEW
+        spectatorState.cameraPosition ← GetDefaultSpectatorPosition()
+    END IF
+
+    // Register spectator in connection pool
+    RegisterSpectator(handle, spectatorState)
+
+    // Send initial state snapshot
+    SendSpectatorInitialState(handle, spectatorState)
+
+    RETURN handle
+END
+
+SUBROUTINE: ConfigureSpectatorFeatures
+INPUT: quality (QualityLevel), requestedFeatures (BitField)
+OUTPUT: enabledFeatures (BitField)
+
+BEGIN
+    enabledFeatures ← 0
+
+    // Always enable minimal features
+    enabledFeatures |= FEATURE_POSITION_UPDATES
+
+    // Quality-based feature enablement
+    IF quality >= MEDIUM THEN
+        enabledFeatures |= FEATURE_SMOOTH_INTERPOLATION
+        enabledFeatures |= FEATURE_HEALTH_DISPLAYS
+    END IF
+
+    IF quality >= HIGH THEN
+        enabledFeatures |= FEATURE_PARTICLE_EFFECTS
+        enabledFeatures |= FEATURE_HUD_OVERLAY
+    END IF
+
+    // Mask out any features not requested
+    enabledFeatures &= requestedFeatures
+
+    // Never enable bandwidth-intensive features for spectators
+    enabledFeatures &= ~FEATURE_HD_TEXTURES
+    enabledFeatures &= ~FEATURE_ADVANCED_LIGHTING
+    enabledFeatures &= ~FEATURE_COMPLEX_PARTICLES
+
+    RETURN enabledFeatures
+END
+```
+
+### 6.3 Spectator-Specific State Synchronization
+
+```
+ALGORITHM: SpectatorStateSynchronization
+INPUT: spectatorHandle (SpectatorHandle), gameState (GameState)
+OUTPUT: spectatorUpdate (SpectatorStateUpdate)
+
+CONSTANTS:
+    SPECTATOR_RELEVANCE_RADIUS = 200  // Larger viewing radius
+    SPECTATOR_LOD_REDUCTION = 2        // Lower level of detail
+    SPECTATOR_UPDATE_THROTTLE = 50     // milliseconds between updates
+
+DATA STRUCTURES:
+    SpectatorStateUpdate:
+        header: PacketHeader
+        cameraState: CameraState
+        visibleEntities: List<SimplifiedEntityState>
+        playerMetadata: List<PlayerMetadata>  // Scores, names, status
+        gameMetadata: GameMetadata
+
+    SimplifiedEntityState:
+        entityId: EntityId
+        position: Vector3
+        rotation: Quaternion (optional)
+        health: float (optional)
+        type: EntityType
+
+BEGIN
+    spectatorUpdate ← CreateSpectatorStateUpdate()
+    currentTime ← GetCurrentTime()
+
+    // Throttle updates to spectator rate
+    lastUpdate ← GetLastSpectatorUpdate(spectatorHandle)
+    IF (currentTime - lastUpdate) < SPECTATOR_UPDATE_THROTTLE THEN
+        RETURN null  // Skip this update
+    END IF
+
+    // Get spectator's current camera state
+    spectatorState ← GetSpectatorState(spectatorHandle.spectatorId)
+    spectatorUpdate.cameraState ← spectatorState.camera
+
+    // Determine relevant entities based on spectator view
+    relevantEntities ← DetermineRelevantEntitiesForSpectator(
+        spectatorState,
+        gameState,
+        SPECTATOR_RELEVANCE_RADIUS
+    )
+
+    // Simplify entity data for spectator consumption
+    FOR EACH entity IN relevantEntities DO
+        simplifiedEntity ← CreateSimplifiedEntityState()
+        simplifiedEntity.entityId ← entity.id
+        simplifiedEntity.position ← entity.position
+        simplifiedEntity.type ← entity.type
+
+        // Include optional data based on spectator features
+        IF spectatorHandle.activeFeatures & FEATURE_HEALTH_DISPLAYS THEN
+            simplifiedEntity.health ← entity.health
+        END IF
+
+        IF spectatorHandle.activeFeatures & FEATURE_SMOOTH_INTERPOLATION THEN
+            simplifiedEntity.rotation ← entity.rotation
+        END IF
+
+        spectatorUpdate.visibleEntities.add(simplifiedEntity)
+    END FOR
+
+    // Add player metadata (scores, status)
+    spectatorUpdate.playerMetadata ← ExtractPlayerMetadata(gameState)
+
+    // Add game metadata (round timer, mode info)
+    spectatorUpdate.gameMetadata ← ExtractGameMetadata(gameState)
+
+    // Update last sync time
+    SetLastSpectatorUpdate(spectatorHandle, currentTime)
+
+    RETURN spectatorUpdate
+END
+```
+
+### 6.4 Camera Position Synchronization
+
+```
+ALGORITHM: SpectatorCameraSynchronization
+INPUT: spectatorId (SpectatorId), cameraUpdate (CameraUpdate)
+OUTPUT: success (boolean)
+
+DATA STRUCTURES:
+    CameraUpdate:
+        position: Vector3 (optional)
+        targetEntityId: EntityId (optional)
+        viewMode: ViewMode
+        orientation: Quaternion (optional)
+        fieldOfView: float (optional)
+
+BEGIN
+    spectatorState ← GetSpectatorState(spectatorId)
+
+    IF spectatorState is null THEN
+        RETURN false
+    END IF
+
+    // Update view mode
+    IF cameraUpdate.viewMode is not null THEN
+        spectatorState.viewMode ← cameraUpdate.viewMode
+    END IF
+
+    // Handle different view modes
+    SWITCH spectatorState.viewMode DO
+        CASE FOLLOW_PLAYER:
+            IF cameraUpdate.targetEntityId is not null THEN
+                // Validate target entity exists
+                IF EntityExists(cameraUpdate.targetEntityId) THEN
+                    spectatorState.cameraTarget ← cameraUpdate.targetEntityId
+                    // Position calculated server-side based on target
+                ELSE
+                    RETURN false  // Invalid target
+                END IF
+            END IF
+
+        CASE FREE_CAM:
+            // Spectator controls camera directly
+            IF cameraUpdate.position is not null THEN
+                // Validate position within bounds
+                IF IsValidSpectatorPosition(cameraUpdate.position) THEN
+                    spectatorState.cameraPosition ← cameraUpdate.position
+                END IF
+            END IF
+
+            IF cameraUpdate.orientation is not null THEN
+                spectatorState.cameraOrientation ← cameraUpdate.orientation
+            END IF
+
+        CASE OVERVIEW:
+            // Fixed overhead camera, minimal client control
+            spectatorState.cameraPosition ← GetDefaultOverviewPosition()
+    END SWITCH
+
+    // Update optional camera parameters
+    IF cameraUpdate.fieldOfView is not null THEN
+        spectatorState.cameraFOV ← CLAMP(cameraUpdate.fieldOfView, 60, 120)
+    END IF
+
+    // Persist updated state
+    UpdateSpectatorState(spectatorId, spectatorState)
+
+    RETURN true
+END
+
+SUBROUTINE: IsValidSpectatorPosition
+INPUT: position (Vector3)
+OUTPUT: valid (boolean)
+
+BEGIN
+    // Define spectator movement bounds (larger than play area)
+    spectatorBounds ← GetSpectatorBounds()
+
+    IF position.x < spectatorBounds.minX OR position.x > spectatorBounds.maxX THEN
+        RETURN false
+    END IF
+
+    IF position.y < spectatorBounds.minY OR position.y > spectatorBounds.maxY THEN
+        RETURN false
+    END IF
+
+    IF position.z < spectatorBounds.minZ OR position.z > spectatorBounds.maxZ THEN
+        RETURN false
+    END IF
+
+    RETURN true
+END
+```
+
+### 6.5 Bandwidth Optimization for Spectators
+
+```
+ALGORITHM: SpectatorBandwidthOptimization
+INPUT: spectatorHandles (List<SpectatorHandle>), networkConditions (NetworkMetrics)
+OUTPUT: optimizedSpectatorSchedule (SpectatorSendSchedule)
+
+CONSTANTS:
+    SPECTATOR_BANDWIDTH_POOL_RATIO = 0.15  // 15% of total bandwidth
+    MIN_SPECTATOR_UPDATE_RATE = 5          // Hz
+    MAX_SPECTATOR_UPDATE_RATE = 30         // Hz (never exceeds active player rate)
+
+DATA STRUCTURES:
+    SpectatorSendSchedule:
+        spectatorSchedules: Map<SpectatorId, SpectatorClientSchedule>
+        totalBandwidthAllocated: float
+        compressionLevel: integer
+
+    SpectatorClientSchedule:
+        updateRate: float
+        compressionLevel: integer
+        enabledFeatures: BitField
+        lodLevel: integer  // Level of detail reduction
+
+BEGIN
+    optimizedSpectatorSchedule ← CreateSpectatorSendSchedule()
+
+    // Calculate available bandwidth for spectators
+    spectatorBandwidthPool ← networkConditions.totalBandwidth * SPECTATOR_BANDWIDTH_POOL_RATIO
+    bandwidthPerSpectator ← spectatorBandwidthPool / spectatorHandles.size()
+
+    FOR EACH spectator IN spectatorHandles DO
+        schedule ← CreateSpectatorClientSchedule()
+
+        // Determine update rate based on allocated bandwidth
+        spectatorBandwidth ← MIN(bandwidthPerSpectator, spectator.bandwidthLimit)
+        baseUpdateRate ← CalculateSpectatorUpdateRate(spectatorBandwidth)
+
+        // Apply quality preferences
+        qualityMultiplier ← GetQualityMultiplier(spectator.qualitySettings)
+        adjustedUpdateRate ← baseUpdateRate * qualityMultiplier
+
+        schedule.updateRate ← CLAMP(
+            adjustedUpdateRate,
+            MIN_SPECTATOR_UPDATE_RATE,
+            MAX_SPECTATOR_UPDATE_RATE
+        )
+
+        // Always use high compression for spectators
+        schedule.compressionLevel ← MAX(8, spectator.compressionLevel)
+
+        // Determine LOD level based on bandwidth
+        IF spectatorBandwidth < 30000 THEN      // < 30KB/s
+            schedule.lodLevel ← 3  // Minimal detail
+        ELSE IF spectatorBandwidth < 50000 THEN // < 50KB/s
+            schedule.lodLevel ← 2  // Low detail
+        ELSE
+            schedule.lodLevel ← 1  // Medium detail (never full detail)
+        END IF
+
+        // Configure minimal feature set
+        schedule.enabledFeatures ← spectator.activeFeatures
+
+        optimizedSpectatorSchedule.spectatorSchedules.set(spectator.spectatorId, schedule)
+        optimizedSpectatorSchedule.totalBandwidthAllocated += spectatorBandwidth
+    END FOR
+
+    optimizedSpectatorSchedule.compressionLevel ← 9  // Maximum compression
+
+    RETURN optimizedSpectatorSchedule
+END
+
+SUBROUTINE: CalculateSpectatorUpdateRate
+INPUT: bandwidth (float)
+OUTPUT: updateRate (float)
+
+BEGIN
+    // Linear scaling from minimum to maximum update rate
+    bandwidthNormalized ← (bandwidth - 10000) / (SPECTATOR_BANDWIDTH_LIMIT - 10000)
+    bandwidthNormalized ← CLAMP(bandwidthNormalized, 0.0, 1.0)
+
+    updateRate ← MIN_SPECTATOR_UPDATE_RATE +
+                 (bandwidthNormalized * (MAX_SPECTATOR_UPDATE_RATE - MIN_SPECTATOR_UPDATE_RATE))
+
+    RETURN updateRate
+END
+```
+
+### 6.6 Integration Points for Future Implementation
+
+```
+INTERFACE DEFINITIONS:
+
+// Server-side integration point
+INTERFACE ISpectatorManager:
+    METHODS:
+        ConnectSpectator(request: SpectatorConnectionRequest): SpectatorHandle
+        DisconnectSpectator(spectatorId: SpectatorId): boolean
+        UpdateSpectatorCamera(spectatorId: SpectatorId, update: CameraUpdate): boolean
+        GetSpectatorCount(): integer
+        GetSpectatorState(spectatorId: SpectatorId): SpectatorState
+        SyncSpectatorState(spectatorId: SpectatorId, gameState: GameState): void
+
+// Client-side integration point
+INTERFACE ISpectatorClient:
+    METHODS:
+        RequestSpectatorConnection(quality: QualityLevel): SpectatorHandle
+        UpdateCamera(position: Vector3, orientation: Quaternion): void
+        FollowPlayer(playerId: PlayerId): void
+        SetFreeCamera(): void
+        SetOverviewCamera(): void
+        ProcessSpectatorUpdate(update: SpectatorStateUpdate): void
+
+// Network layer integration
+INTERFACE ISpectatorNetworkAdapter:
+    METHODS:
+        SendSpectatorMessage(spectatorId: SpectatorId, message: NetworkMessage): void
+        ReceiveSpectatorMessage(spectatorId: SpectatorId): NetworkMessage
+        OptimizeSpectatorBandwidth(handles: List<SpectatorHandle>): void
+        GetSpectatorNetworkMetrics(spectatorId: SpectatorId): NetworkMetrics
+```
+
+### 6.7 Performance Considerations
+
+```
+SPECTATOR MODE PERFORMANCE PROFILE:
+
+Time Complexity:
+    - Spectator Connection: O(1)
+    - State Synchronization: O(n) where n = visible entities (reduced set)
+    - Camera Updates: O(1)
+    - Bandwidth Optimization: O(s) where s = spectator count
+
+Space Complexity:
+    - Per-Spectator State: O(1) - minimal state storage
+    - Spectator Update Buffer: O(s × e) where e = entities per spectator view
+    - Connection Pool: O(s)
+
+Bandwidth Impact:
+    - Per-Spectator Bandwidth: 10-50 KB/s (vs 100-500 KB/s for active players)
+    - Spectator Pool Allocation: 15% of total bandwidth
+    - Compression Ratio: 85-90% (higher than active players)
+    - Update Rate Reduction: 66% (20Hz vs 60Hz for active players)
+
+Resource Optimization:
+    - No input processing required
+    - Simplified collision detection (view frustum only)
+    - Reduced entity update frequency
+    - Higher compression levels acceptable (latency less critical)
+    - Shared state updates where possible (multiple spectators of same view)
+```
+
+### 6.8 Future Implementation Notes
+
+```
+IMPLEMENTATION CHECKLIST:
+
+Phase 1: Protocol Foundation (Complete - Defined Above)
+    [X] Reserve message type IDs (0x80-0x8F)
+    [X] Define interface contracts
+    [X] Specify data structures
+    [X] Document bandwidth allocation
+
+Phase 2: Core Spectator Features (Future)
+    [ ] Implement SpectatorConnectionManager
+    [ ] Implement SpectatorStateSynchronization
+    [ ] Implement camera synchronization
+    [ ] Add spectator message handlers to network layer
+
+Phase 3: Bandwidth Optimization (Future)
+    [ ] Implement SpectatorBandwidthOptimization
+    [ ] Add spectator-specific compression
+    [ ] Implement LOD system for spectator views
+    [ ] Add shared state optimization for multiple spectators
+
+Phase 4: Advanced Features (Future)
+    [ ] Multi-spectator view modes (split screen, director mode)
+    [ ] Spectator UI overlays and HUD
+    [ ] Replay and rewind capabilities
+    [ ] Advanced camera controls and cinematic modes
+
+Integration Requirements:
+    - Network layer: Add spectator message type handling
+    - Game state: Add spectator visibility filtering
+    - Rendering: Add spectator camera modes
+    - Bandwidth manager: Integrate spectator bandwidth pool
+    - Connection manager: Add spectator connection handling
+```
