@@ -1,5 +1,28 @@
 # Claude Code Configuration - SPARC Development Environment
 
+## 🚨 CRITICAL: POST-COMPACTION VERIFICATION
+
+**MANDATORY AFTER EVERY CONTEXT COMPACTION:**
+
+When a conversation is compacted/summarized due to context limits, **IMMEDIATELY:**
+
+1. **Read verification protocol**: `docs/Post-Compaction-Verification.md`
+2. **Read ALL planning documents** to re-establish ground truth:
+   - `docs/TDD-Vertical-Slice-Plan.md` (day-by-day structure)
+   - `docs/WorkEstimates.md` (timeline and phases)
+   - `docs/GDD.md` (game design)
+   - `docs/TechnicalArchitecture.md` (system design)
+   - `.hive-mind/current-slice.json` (current state)
+3. **Verify summary against docs** - check for omissions, misrepresentations, structural errors
+4. **Flag discrepancies to user** - never assume summary is complete or correct
+5. **Rebuild verified context** before proceeding with any work
+
+**Why:** Compaction is lossy - it can omit tasks, misrepresent structure, or create false assumptions. Verification recovers lost context and prevents building on incorrect foundations.
+
+**Golden Rule:** Treat compacted summaries as UNTRUSTED until verified against source documents.
+
+---
+
 ## 🚨 CRITICAL: CONCURRENT EXECUTION & FILE MANAGEMENT
 
 **ABSOLUTE RULES**:
