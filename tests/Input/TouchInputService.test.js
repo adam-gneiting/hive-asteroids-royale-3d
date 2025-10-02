@@ -17,17 +17,20 @@ describe('TouchInputService', () => {
   describe('Basic Touch Input', () => {
     test('TouchInput_SingleTouch_ReturnsMovementVector', () => {
       // Arrange
-      const touch = {
+      const touchStart = {
+        identifier: 0,
+        clientX: 50,
+        clientY: 50
+      };
+      const touchMove = {
         identifier: 0,
         clientX: 100,
-        clientY: 100,
-        startX: 50,
-        startY: 50
+        clientY: 100
       };
 
       // Act
-      inputService.processTouchStart(touch);
-      inputService.processTouchMove(touch);
+      inputService.processTouchStart(touchStart);
+      inputService.processTouchMove(touchMove);
       const movement = inputService.getMovementInput();
 
       // Assert
@@ -66,26 +69,16 @@ describe('TouchInputService', () => {
 
     test('TouchInput_MultiTouch_ProcessesBothInputs', () => {
       // Arrange
-      const touch1 = {
-        identifier: 0,
-        clientX: 100,
-        clientY: 100,
-        startX: 50,
-        startY: 50
-      };
-      const touch2 = {
-        identifier: 1,
-        clientX: 200,
-        clientY: 200,
-        startX: 150,
-        startY: 150
-      };
+      const touch1Start = { identifier: 0, clientX: 50, clientY: 50 };
+      const touch1Move = { identifier: 0, clientX: 100, clientY: 100 };
+      const touch2Start = { identifier: 1, clientX: 150, clientY: 150 };
+      const touch2Move = { identifier: 1, clientX: 200, clientY: 200 };
 
       // Act
-      inputService.processTouchStart(touch1);
-      inputService.processTouchStart(touch2);
-      inputService.processTouchMove(touch1);
-      inputService.processTouchMove(touch2);
+      inputService.processTouchStart(touch1Start);
+      inputService.processTouchStart(touch2Start);
+      inputService.processTouchMove(touch1Move);
+      inputService.processTouchMove(touch2Move);
 
       const movement = inputService.getMovementInput();
       const rotation = inputService.getRotationInput();
@@ -135,27 +128,21 @@ describe('TouchInputService', () => {
 
     test('InputService_TouchSensitivity_AffectsInputMagnitude', () => {
       // Arrange
-      const touch = {
-        identifier: 0,
-        clientX: 100,
-        clientY: 100,
-        startX: 50,
-        startY: 50
-      };
+      const touchStart = { identifier: 0, clientX: 50, clientY: 50 };
+      const touchMove = { identifier: 0, clientX: 100, clientY: 100 };
 
       // Low sensitivity
       inputService.setSensitivity(0.5);
-      inputService.processTouchStart({ ...touch });
-      inputService.processTouchMove({ ...touch });
+      inputService.processTouchStart({ ...touchStart });
+      inputService.processTouchMove({ ...touchMove });
       const movement1 = inputService.getMovementInput();
 
       inputService.reset();
 
       // High sensitivity
       inputService.setSensitivity(2.0);
-      const touch2 = { ...touch };
-      inputService.processTouchStart(touch2);
-      inputService.processTouchMove(touch2);
+      inputService.processTouchStart({ ...touchStart });
+      inputService.processTouchMove({ ...touchMove });
       const movement2 = inputService.getMovementInput();
 
       // Assert
@@ -215,26 +202,21 @@ describe('TouchInputService', () => {
   describe('Configuration', () => {
     test('TouchInput_SetDeadzone_AffectsDetection', () => {
       // Arrange
-      const touch = {
-        identifier: 0,
-        clientX: 65,
-        clientY: 65,
-        startX: 50,
-        startY: 50
-      };
+      const touchStart = { identifier: 0, clientX: 50, clientY: 50 };
+      const touchMove = { identifier: 0, clientX: 65, clientY: 65 };
 
       // Small deadzone - should detect (distance ~21)
       inputService.setDeadzone(5);
-      inputService.processTouchStart({ ...touch });
-      inputService.processTouchMove({ ...touch });
+      inputService.processTouchStart({ ...touchStart });
+      inputService.processTouchMove({ ...touchMove });
       const movement1 = inputService.getMovementInput();
 
       inputService.reset();
 
       // Large deadzone - should not detect (distance ~21 < 25)
       inputService.setDeadzone(25);
-      inputService.processTouchStart({ ...touch });
-      inputService.processTouchMove({ ...touch });
+      inputService.processTouchStart({ ...touchStart });
+      inputService.processTouchMove({ ...touchMove });
       const movement2 = inputService.getMovementInput();
 
       // Assert

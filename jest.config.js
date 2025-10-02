@@ -16,6 +16,12 @@ module.exports = {
     '**/tests/**/*.spec.js'
   ],
 
+  // Ignore archived tests
+  testPathIgnorePatterns: [
+    '/node_modules/',
+    '/archive/'
+  ],
+
   // Coverage configuration - Week 1 targets
   collectCoverage: true,
   coverageDirectory: 'coverage',

@@ -94,13 +94,15 @@ describe('EventBus', () => {
     });
 
     test('EventBus_SubscribeWithNullCallback_ThrowsError', () => {
-    eventBus.subscribe('TestEvent', null);
-    
+      expect(() => {
+        eventBus.subscribe('TestEvent', null);
+      }).toThrow('Callback must be a function');
     });
 
     test('EventBus_SubscribeWithEmptyEventName_ThrowsError', () => {
-    eventBus.subscribe('', jest.fn());
-    
+      expect(() => {
+        eventBus.subscribe('', jest.fn());
+      }).toThrow('Event name cannot be empty');
     });
 
     test('EventBus_UnsubscribeTwice_DoesNotThrow', () => {
