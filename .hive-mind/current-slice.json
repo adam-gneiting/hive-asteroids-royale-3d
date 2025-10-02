@@ -1,0 +1,10 @@
+{
+  "currentSlice": null,
+  "branchName": null,
+  "week": null,
+  "status": "ready",
+  "testsStatus": "not-started",
+  "coverageTarget": null,
+  "qualityGates": [],
+  "notes": "No active vertical slice. Ready to begin Week 1."
+}
