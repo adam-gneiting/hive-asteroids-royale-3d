@@ -24,6 +24,7 @@
    - ✅ Code reviewed (if team > 1)
    - ✅ No merge conflicts with main
    - ✅ Clean commit history
+   - ✅ **Tests MUST pass after merge to main** (validates merge success)
 
 4. **Merge Process**
    ```bash
@@ -33,11 +34,22 @@
    # Merge to main only if all tests pass
    git checkout main
    git merge feature/vertical-slice-<name> --no-ff
+
+   # CRITICAL: Run tests again after merge to verify success
+   npm test
+
+   # Only push if tests pass after merge
    git push origin main
 
    # Delete feature branch after successful merge
    git branch -d feature/vertical-slice-<name>
    ```
+
+5. **Post-Merge Verification (CRITICAL)**
+   - ✅ Tests MUST pass after merge to main
+   - ✅ This verifies the merge was successful
+   - ✅ DO NOT push to origin until post-merge tests pass
+   - ✅ If tests fail after merge, abort and investigate conflicts
 
 ### Vertical Slice Branches (Planned)
 
@@ -89,9 +101,11 @@ When starting a new vertical slice:
 5. ✅ Begin TDD Red-Green-Refactor cycle
 6. ✅ Verify tests pass before ANY commit
 7. ✅ Merge to main only when ALL quality gates met
+8. ✅ **Run tests after merge to validate merge success**
+9. ✅ Only push to origin after post-merge tests pass
 
 ---
 
-**Last Updated:** 2025-10-01
+**Last Updated:** 2025-10-01 (Post-Merge Testing Added)
 **Enforced By:** Hive Collective Memory System
 **Status:** ACTIVE - Must be followed for all development
