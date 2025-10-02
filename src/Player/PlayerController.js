@@ -1,9 +1,12 @@
 /**
  * PlayerController - 6DOF Movement System
- * Week 1 Day 5 - TDD Implementation
+ * Week 1 Day 5 + Week 2 Day 1-2 - TDD Implementation
  *
  * Provides player control with:
  * - 6 degrees of freedom movement
+ * - Pitch/Yaw/Roll rotation controls
+ * - Boost mechanic with cooldown
+ * - Zero-gravity physics with optional drag
  * - Velocity clamping
  * - Basic health/damage system
  * - Touch input integration
@@ -18,6 +21,18 @@ class PlayerController {
     this.maxSpeed = 50; // m/s
     this.thrustPower = 100; // Force magnitude
     this.rotationSpeed = 180; // degrees/second
+
+    // Boost configuration
+    this.boostMultiplier = 2.0; // Speed multiplier during boost
+    this.boostDuration = 1.0; // seconds
+    this.boostCooldown = 2.0; // seconds
+    this.boostActive = false;
+    this.boostTimeRemaining = 0;
+    this.boostCooldownRemaining = 0;
+
+    // Physics configuration
+    this.drag = 0; // Linear drag coefficient (0 = no drag, zero-G)
+    this.angularDrag = 0; // Angular drag coefficient
 
     // Player state
     this.health = 100;
@@ -47,11 +62,16 @@ class PlayerController {
     // Store current input
     this.currentInput = { ...moveInput };
 
+    // Calculate thrust power (apply boost multiplier if active)
+    const effectiveThrust = this.boostActive
+      ? this.thrustPower * this.boostMultiplier
+      : this.thrustPower;
+
     // Calculate force vector based on transform orientation
     const force = {
-      x: moveInput.x * this.thrustPower,
-      y: moveInput.y * this.thrustPower,
-      z: moveInput.z * this.thrustPower
+      x: moveInput.x * effectiveThrust,
+      y: moveInput.y * effectiveThrust,
+      z: moveInput.z * effectiveThrust
     };
 
     // Apply force to rigidbody
@@ -95,6 +115,12 @@ class PlayerController {
     if (!this.rigidbody) {
       return;
     }
+
+    // Update boost timer
+    this._updateBoost(deltaTime);
+
+    // Apply drag if configured
+    this._applyDrag(deltaTime);
 
     // Clamp velocity to max speed
     this._clampVelocity();
@@ -246,6 +272,125 @@ class PlayerController {
   setRotationSpeed(speed) {
     if (speed > 0) {
       this.rotationSpeed = speed;
+    }
+  }
+
+  /**
+   * Activate boost (if available)
+   * @returns {boolean} True if boost activated, false if on cooldown or dead
+   */
+  activateBoost() {
+    // Can't boost if dead or already boosting
+    if (this.state === 'dying' || this.state === 'dead' || this.boostActive) {
+      return false;
+    }
+
+    // Check cooldown
+    if (this.boostCooldownRemaining > 0) {
+      return false;
+    }
+
+    // Activate boost
+    this.boostActive = true;
+    this.boostTimeRemaining = this.boostDuration;
+
+    return true;
+  }
+
+  /**
+   * Check if boost is currently active
+   * @returns {boolean} True if boosting
+   */
+  isBoosting() {
+    return this.boostActive;
+  }
+
+  /**
+   * Set boost multiplier
+   * @param {number} multiplier - Speed multiplier during boost
+   */
+  setBoostMultiplier(multiplier) {
+    if (multiplier > 0) {
+      this.boostMultiplier = multiplier;
+    }
+  }
+
+  /**
+   * Set drag coefficient
+   * @param {number} drag - Linear drag (0 = no drag, zero-G)
+   */
+  setDrag(drag) {
+    if (drag >= 0) {
+      this.drag = drag;
+    }
+  }
+
+  /**
+   * Set angular drag coefficient
+   * @param {number} angularDrag - Angular drag
+   */
+  setAngularDrag(angularDrag) {
+    if (angularDrag >= 0) {
+      this.angularDrag = angularDrag;
+    }
+  }
+
+  /**
+   * Update boost state
+   * @private
+   * @param {number} deltaTime - Time since last frame
+   */
+  _updateBoost(deltaTime) {
+    // Update boost active time
+    if (this.boostActive) {
+      this.boostTimeRemaining -= deltaTime;
+
+      if (this.boostTimeRemaining <= 0) {
+        // Boost duration expired
+        this.boostActive = false;
+        this.boostTimeRemaining = 0;
+        this.boostCooldownRemaining = this.boostCooldown;
+      }
+    }
+
+    // Update cooldown timer
+    if (this.boostCooldownRemaining > 0) {
+      this.boostCooldownRemaining -= deltaTime;
+
+      if (this.boostCooldownRemaining < 0) {
+        this.boostCooldownRemaining = 0;
+      }
+    }
+  }
+
+  /**
+   * Apply drag to velocity and angular velocity
+   * @private
+   * @param {number} deltaTime - Time since last frame
+   */
+  _applyDrag(deltaTime) {
+    // Apply linear drag
+    if (this.drag > 0) {
+      const dragFactor = 1 - (this.drag * deltaTime);
+      const velocity = this.rigidbody.velocity;
+
+      this.rigidbody.velocity = {
+        x: velocity.x * dragFactor,
+        y: velocity.y * dragFactor,
+        z: velocity.z * dragFactor
+      };
+    }
+
+    // Apply angular drag
+    if (this.angularDrag > 0) {
+      const angularDragFactor = 1 - (this.angularDrag * deltaTime);
+      const angularVelocity = this.rigidbody.angularVelocity;
+
+      this.rigidbody.angularVelocity = {
+        x: angularVelocity.x * angularDragFactor,
+        y: angularVelocity.y * angularDragFactor,
+        z: angularVelocity.z * angularDragFactor
+      };
     }
   }
 }
