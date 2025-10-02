@@ -1,10 +1,17 @@
 {
-  "currentSlice": null,
-  "branchName": null,
-  "week": null,
-  "status": "ready",
-  "testsStatus": "not-started",
-  "coverageTarget": null,
-  "qualityGates": [],
-  "notes": "No active vertical slice. Ready to begin Week 1."
+  "currentSlice": "Week 1: Core Infrastructure",
+  "branchName": "feature/vertical-slice-week1-core-infrastructure",
+  "week": 1,
+  "status": "in-progress",
+  "testsStatus": "initializing",
+  "coverageTarget": "80%",
+  "qualityGates": [
+    "All tests passing",
+    "80%+ unit test coverage",
+    "No runtime errors",
+    "Foundation ready for Week 2"
+  ],
+  "notes": "Week 1 TDD implementation: ServiceLocator, EventBus, MemoryManager/ObjectPool, Touch Input, Basic Player Controller",
+  "startDate": "2025-10-01",
+  "plannedEndDate": "2025-10-05"
 }
