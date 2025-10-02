@@ -15,6 +15,8 @@
    - All development happens on the feature branch
    - Red-Green-Refactor cycle on feature branch
    - Tests MUST be written first
+   - All tests MUST pass before commit
+   - **Work is NOT complete until committed to git**
    - All tests MUST pass before merge
 
 3. **Merge Requirements**
@@ -90,6 +92,27 @@ Each feature branch must meet these criteria before merge:
 - Performance tests: All targets met
 - Mobile optimization: Battery/thermal targets met
 
+### TDD Development Cycle (CRITICAL)
+
+**Red-Green-Refactor with Commits:**
+
+1. **RED Phase**
+   - Write failing test first
+   - Run tests to verify failure
+   - DO NOT commit failing tests
+
+2. **GREEN Phase**
+   - Write minimal code to pass test
+   - Run tests to verify pass
+   - **Commit immediately when tests pass**
+   - Work is NOT complete until committed
+
+3. **REFACTOR Phase**
+   - Improve code quality/design
+   - Run tests after each change
+   - **Commit after each refactor** if tests pass
+   - Small, focused commits preferred
+
 ### Hive Initialization Checklist
 
 When starting a new vertical slice:
@@ -97,15 +120,17 @@ When starting a new vertical slice:
 1. ✅ Create feature branch from main
 2. ✅ Update .hive-mind/current-slice.json with branch info
 3. ✅ Initialize test infrastructure for slice
-4. ✅ Communicate branch name to all hive agents
-5. ✅ Begin TDD Red-Green-Refactor cycle
-6. ✅ Verify tests pass before ANY commit
-7. ✅ Merge to main only when ALL quality gates met
-8. ✅ **Run tests after merge to validate merge success**
-9. ✅ Only push to origin after post-merge tests pass
+4. ✅ Commit infrastructure setup
+5. ✅ Communicate branch name to all hive agents
+6. ✅ Begin TDD Red-Green-Refactor cycle
+7. ✅ Verify tests pass before ANY commit
+8. ✅ **Commit immediately after tests pass** (work not complete until committed)
+9. ✅ Merge to main only when ALL quality gates met
+10. ✅ **Run tests after merge to validate merge success**
+11. ✅ Only push to origin after post-merge tests pass
 
 ---
 
-**Last Updated:** 2025-10-01 (Post-Merge Testing Added)
+**Last Updated:** 2025-10-01 (Commit Requirements Added)
 **Enforced By:** Hive Collective Memory System
 **Status:** ACTIVE - Must be followed for all development
