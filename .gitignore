@@ -4,7 +4,8 @@
 .mcp.json
 claude-flow.config.json
 .swarm/
-.hive-mind/
+.hive-mind/*
+!.hive-mind/current-slice.json
 .claude-flow/
 memory/
 coordination/
