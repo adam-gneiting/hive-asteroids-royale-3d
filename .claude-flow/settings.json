@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "session-restore": {
+      "enabled": true,
+      "script": ".claude-flow/hooks/session-restore.sh",
+      "autoExecute": true,
+      "description": "Automatically verify context after session compaction"
+    }
+  },
+  "postCompactionVerification": {
+    "enabled": true,
+    "required": true,
+    "documentsToRead": [
+      "docs/Post-Compaction-Verification.md",
+      "docs/TDD-Vertical-Slice-Plan.md",
+      ".hive-mind/current-slice.json",
+      "docs/Vertical-Slice-Branching-Strategy.md"
+    ],
+    "commandsToRun": [
+      "git status",
+      "git branch",
+      "git log --oneline -10"
+    ],
+    "requireUserConfirmation": true
+  }
+}

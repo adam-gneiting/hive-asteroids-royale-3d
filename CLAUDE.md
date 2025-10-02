@@ -1,25 +1,61 @@
 # Claude Code Configuration - SPARC Development Environment
 
-## 🚨 CRITICAL: POST-COMPACTION VERIFICATION
+## 🚨 CRITICAL: POST-COMPACTION VERIFICATION PROTOCOL 🚨
 
-**MANDATORY AFTER EVERY CONTEXT COMPACTION:**
+**⚠️ STOP! IF THIS SESSION WAS RESUMED FROM A COMPACTED CONVERSATION:**
 
-When a conversation is compacted/summarized due to context limits, **IMMEDIATELY:**
+**YOU MUST EXECUTE THESE STEPS IMMEDIATELY - NO EXCEPTIONS:**
 
-1. **Read verification protocol**: `docs/Post-Compaction-Verification.md`
-2. **Read ALL planning documents** to re-establish ground truth:
-   - `docs/TDD-Vertical-Slice-Plan.md` (day-by-day structure)
-   - `docs/WorkEstimates.md` (timeline and phases)
-   - `docs/GDD.md` (game design)
-   - `docs/TechnicalArchitecture.md` (system design)
-   - `.hive-mind/current-slice.json` (current state)
-3. **Verify summary against docs** - check for omissions, misrepresentations, structural errors
-4. **Flag discrepancies to user** - never assume summary is complete or correct
-5. **Rebuild verified context** before proceeding with any work
+### Step 0: EXECUTE SESSION-RESTORE HOOK
+```bash
+npx claude-flow@alpha hooks session-restore --session-id "swarm-current"
+```
+This hook will display the verification checklist.
 
-**Why:** Compaction is lossy - it can omit tasks, misrepresent structure, or create false assumptions. Verification recovers lost context and prevents building on incorrect foundations.
+### Step 1: IMMEDIATE FILE READS (DO NOT SKIP)
+Execute ALL these reads in a SINGLE message BEFORE responding to user:
 
-**Golden Rule:** Treat compacted summaries as UNTRUSTED until verified against source documents.
+```
+Read "docs/Post-Compaction-Verification.md"
+Read "docs/TDD-Vertical-Slice-Plan.md"
+Read ".hive-mind/current-slice.json"
+Read "docs/Vertical-Slice-Branching-Strategy.md"
+Bash "git status"
+Bash "git branch"
+Bash "git log --oneline -10"
+```
+
+### Step 2: STRUCTURAL VALIDATION
+Compare compacted summary against planning documents:
+- [ ] Week/Day counts match plan exactly
+- [ ] All completed slices verified in git commits
+- [ ] All pending slices match plan structure
+- [ ] Current branch matches expected workflow
+- [ ] No tasks omitted from summary
+
+### Step 3: FLAG DISCREPANCIES TO USER
+**BEFORE doing ANY work, ask user:**
+"I've verified the post-compaction context. I found [X discrepancies / everything looks correct].
+
+**Verified State:**
+- Current: [what summary says]
+- Actual: [what docs/git show]
+- Next: [what should happen next]
+
+Should I proceed with [next task]?"
+
+### Step 4: NEVER ASSUME
+- ❌ NEVER assume summary is complete
+- ❌ NEVER assume you know what to do next without verification
+- ❌ NEVER proceed without user confirmation after compaction
+- ✅ ALWAYS re-read ground truth documents
+- ✅ ALWAYS verify against git/filesystem
+- ✅ ALWAYS ask user to confirm
+
+**WHY THIS MATTERS:**
+Previous compaction LOST Week 1 Day 5 entirely. User had to manually catch it. This protocol prevents that from happening again.
+
+**Golden Rule:** After compaction, treat summary as UNTRUSTED until verified and user confirms.
 
 ---
 
