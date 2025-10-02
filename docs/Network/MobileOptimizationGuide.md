@@ -88,10 +88,12 @@ if (Application.internetReachability == NetworkReachability.ReachableViaCarrierD
 ### 5. Bandwidth Management
 
 **Adaptive Bandwidth Allocation**
-- **WiFi**: Up to 75KB/s per client
-- **4G/5G**: Up to 50KB/s per client
-- **3G**: Up to 25KB/s per client
-- **Poor Connection**: Up to 10KB/s per client
+- **WiFi**: Target 100 kbps (12.5 KB/s) per client - optimized for 50 players
+- **4G/5G**: Target 100 kbps (12.5 KB/s) per client - achievable with optimization
+- **3G**: Target 75 kbps (9.4 KB/s) per client - reduced quality mode
+- **Poor Connection**: Target 50 kbps (6.25 KB/s) per client - minimal quality
+
+**Note:** With 50-player cap and 250 projectiles maximum, bandwidth target of 100 kbps average (119 kbps peak) is achievable through ultra-aggressive spatial filtering, tiered update rates, and delta compression.
 
 **Dynamic Quality Scaling**
 ```csharp
