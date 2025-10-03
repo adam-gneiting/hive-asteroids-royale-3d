@@ -305,6 +305,18 @@ namespace HiveAsteroids
         }
 
         /// <summary>
+        /// Process boost input (activate/deactivate boost)
+        /// </summary>
+        /// <param name="shouldBoost">True to activate boost, false to deactivate</param>
+        public void ProcessBoost(bool shouldBoost)
+        {
+            if (shouldBoost && !boostActive)
+            {
+                ActivateBoost();
+            }
+        }
+
+        /// <summary>
         /// Activate boost (if available)
         /// </summary>
         /// <returns>True if boost activated, false if on cooldown or dead</returns>

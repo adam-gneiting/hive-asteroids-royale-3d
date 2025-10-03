@@ -352,12 +352,14 @@
 -analyzer:"/Applications/Unity/Hub/Editor/6000.2.6f1/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.Properties.SourceGenerator.dll"
 -analyzer:"/Applications/Unity/Hub/Editor/6000.2.6f1/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.SourceGenerators.dll"
 -analyzer:"/Applications/Unity/Hub/Editor/6000.2.6f1/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.UIToolkit.SourceGenerator.dll"
+"Assets/Scripts/Camera/CameraController.cs"
 "Assets/Scripts/Core/Infrastructure/EventBus.cs"
 "Assets/Scripts/Core/Infrastructure/ObjectPool.cs"
 "Assets/Scripts/Core/Infrastructure/ServiceLocator.cs"
 "Assets/Scripts/Input/ITouchEvent.cs"
 "Assets/Scripts/Input/TouchInputService.cs"
 "Assets/Scripts/Player/PlayerController.cs"
+"Assets/Scripts/Player/PlayerControllerBehaviour.cs"
 -langversion:9.0
 /deterministic
 /optimize+

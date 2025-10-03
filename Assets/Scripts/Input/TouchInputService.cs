@@ -170,6 +170,35 @@ namespace HiveAsteroids
         }
 
         /// <summary>
+        /// Process touch input (simplified for integration testing)
+        /// </summary>
+        /// <param name="touchDelta">Touch delta input</param>
+        public void ProcessTouchInput(Vector2 touchDelta)
+        {
+            // Simulate touch input by directly updating movement/rotation inputs
+            movementInput = new Vector2(touchDelta.x, 0);
+            rotationInput = new Vector2(touchDelta.y, 0);
+        }
+
+        /// <summary>
+        /// Get 3D movement input vector (for PlayerController compatibility)
+        /// </summary>
+        /// <returns>Movement vector as Vector3</returns>
+        public Vector3 GetMoveInput()
+        {
+            return new Vector3(movementInput.x, 0, movementInput.y);
+        }
+
+        /// <summary>
+        /// Get 3D rotation input vector (for PlayerController compatibility)
+        /// </summary>
+        /// <returns>Rotation vector as Vector3</returns>
+        public Vector3 GetRotateInput()
+        {
+            return new Vector3(0, rotationInput.x, rotationInput.y);
+        }
+
+        /// <summary>
         /// Reset all input state
         /// </summary>
         public void Reset()
