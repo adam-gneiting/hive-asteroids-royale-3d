@@ -302,8 +302,9 @@ namespace HiveAsteroids.Tests.Input
 
     /// <summary>
     /// Simple touch data structure for testing
+    /// Implements ITouchEvent for type-safe touch handling
     /// </summary>
-    public class TouchData
+    public class TouchData : ITouchEvent
     {
         public int Identifier { get; set; }
         public float ClientX { get; set; }

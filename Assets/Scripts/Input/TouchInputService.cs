@@ -33,23 +33,15 @@ namespace HiveAsteroids
         /// <summary>
         /// Process touch start event
         /// </summary>
-        /// <param name="touch">Touch event data (must have Identifier, ClientX, ClientY properties)</param>
-        public void ProcessTouchStart(object touch)
+        /// <param name="touch">Touch event data implementing ITouchEvent</param>
+        public void ProcessTouchStart(ITouchEvent touch)
         {
             if (touch == null) return;
 
-            // Use reflection to get properties (handles test TouchData class)
-            var type = touch.GetType();
-            var identifierProp = type.GetProperty("Identifier");
-            var clientXProp = type.GetProperty("ClientX");
-            var clientYProp = type.GetProperty("ClientY");
-
-            if (identifierProp == null || clientXProp == null || clientYProp == null)
-                return;
-
-            int identifier = (int)identifierProp.GetValue(touch);
-            float clientX = System.Convert.ToSingle(clientXProp.GetValue(touch));
-            float clientY = System.Convert.ToSingle(clientYProp.GetValue(touch));
+            // Direct property access - no reflection needed
+            int identifier = touch.Identifier;
+            float clientX = touch.ClientX;
+            float clientY = touch.ClientY;
 
             // Store touch with start position
             touches[identifier] = new Touch
@@ -73,22 +65,15 @@ namespace HiveAsteroids
         /// <summary>
         /// Process touch move event
         /// </summary>
-        /// <param name="touch">Touch event data</param>
-        public void ProcessTouchMove(object touch)
+        /// <param name="touch">Touch event data implementing ITouchEvent</param>
+        public void ProcessTouchMove(ITouchEvent touch)
         {
             if (touch == null) return;
 
-            var type = touch.GetType();
-            var identifierProp = type.GetProperty("Identifier");
-            var clientXProp = type.GetProperty("ClientX");
-            var clientYProp = type.GetProperty("ClientY");
-
-            if (identifierProp == null || clientXProp == null || clientYProp == null)
-                return;
-
-            int identifier = (int)identifierProp.GetValue(touch);
-            float clientX = System.Convert.ToSingle(clientXProp.GetValue(touch));
-            float clientY = System.Convert.ToSingle(clientYProp.GetValue(touch));
+            // Direct property access - no reflection needed
+            int identifier = touch.Identifier;
+            float clientX = touch.ClientX;
+            float clientY = touch.ClientY;
 
             if (!touches.TryGetValue(identifier, out Touch storedTouch))
                 return;
@@ -103,16 +88,13 @@ namespace HiveAsteroids
         /// <summary>
         /// Process touch end event
         /// </summary>
-        /// <param name="touch">Touch event data</param>
-        public void ProcessTouchEnd(object touch)
+        /// <param name="touch">Touch event data implementing ITouchEvent</param>
+        public void ProcessTouchEnd(ITouchEvent touch)
         {
             if (touch == null) return;
 
-            var type = touch.GetType();
-            var identifierProp = type.GetProperty("Identifier");
-            if (identifierProp == null) return;
-
-            int identifier = (int)identifierProp.GetValue(touch);
+            // Direct property access - no reflection needed
+            int identifier = touch.Identifier;
             touches.Remove(identifier);
             UpdateInputs();
         }
@@ -120,16 +102,13 @@ namespace HiveAsteroids
         /// <summary>
         /// Process touch cancel event
         /// </summary>
-        /// <param name="touch">Touch event data</param>
-        public void ProcessTouchCancel(object touch)
+        /// <param name="touch">Touch event data implementing ITouchEvent</param>
+        public void ProcessTouchCancel(ITouchEvent touch)
         {
             if (touch == null) return;
 
-            var type = touch.GetType();
-            var identifierProp = type.GetProperty("Identifier");
-            if (identifierProp == null) return;
-
-            int identifier = (int)identifierProp.GetValue(touch);
+            // Direct property access - no reflection needed
+            int identifier = touch.Identifier;
             touches.Remove(identifier);
             UpdateInputs();
         }

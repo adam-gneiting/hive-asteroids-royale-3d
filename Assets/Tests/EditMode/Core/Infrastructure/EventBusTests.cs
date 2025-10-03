@@ -174,5 +174,71 @@ namespace HiveAsteroids.Tests.Core
             Assert.AreEqual(2, event1Count);
             Assert.AreEqual(1, event2Count);
         }
+
+        [Test]
+        public void EventBus_GetEventNames_ReturnsCorrectArray()
+        {
+            // Arrange
+            eventBus.Subscribe("PlayerSpawn", (data) => { });
+            eventBus.Subscribe("PlayerDeath", (data) => { });
+
+            // Act
+            string[] eventNames = eventBus.GetEventNames();
+
+            // Assert
+            Assert.AreEqual(2, eventNames.Length);
+            Assert.Contains("PlayerSpawn", eventNames);
+            Assert.Contains("PlayerDeath", eventNames);
+        }
+
+        [Test]
+        public void EventBus_HasSubscribers_ReturnsCorrectStatus()
+        {
+            // Arrange & Act - initial state
+            bool hasSubscribersInitially = eventBus.HasSubscribers("TestEvent");
+
+            // Arrange & Act - after subscribing
+            var unsubscribe = eventBus.Subscribe("TestEvent", (data) => { });
+            bool hasSubscribersAfterSubscribe = eventBus.HasSubscribers("TestEvent");
+
+            // Arrange & Act - after unsubscribing
+            unsubscribe();
+            bool hasSubscribersAfterUnsubscribe = eventBus.HasSubscribers("TestEvent");
+
+            // Assert
+            Assert.IsFalse(hasSubscribersInitially);
+            Assert.IsTrue(hasSubscribersAfterSubscribe);
+            Assert.IsFalse(hasSubscribersAfterUnsubscribe);
+        }
+
+        [Test]
+        public void EventBus_UnsubscribeAll_RemovesAllCallbacks()
+        {
+            // Arrange
+            int callback1Count = 0;
+            int callback2Count = 0;
+            int callback3Count = 0;
+
+            eventBus.Subscribe("TestEvent", (data) => callback1Count++);
+            eventBus.Subscribe("TestEvent", (data) => callback2Count++);
+            eventBus.Subscribe("TestEvent", (data) => callback3Count++);
+
+            // Act - verify subscribers exist
+            bool hasSubscribersBefore = eventBus.HasSubscribers("TestEvent");
+
+            // Act - unsubscribe all
+            eventBus.UnsubscribeAll("TestEvent");
+            bool hasSubscribersAfter = eventBus.HasSubscribers("TestEvent");
+
+            // Act - fire event after unsubscribing all
+            eventBus.Fire("TestEvent", null);
+
+            // Assert
+            Assert.IsTrue(hasSubscribersBefore);
+            Assert.IsFalse(hasSubscribersAfter);
+            Assert.AreEqual(0, callback1Count);
+            Assert.AreEqual(0, callback2Count);
+            Assert.AreEqual(0, callback3Count);
+        }
     }
 }

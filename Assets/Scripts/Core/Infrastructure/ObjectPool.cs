@@ -4,6 +4,15 @@ using System.Collections.Generic;
 namespace HiveAsteroids
 {
     /// <summary>
+    /// Interface for objects that can be pooled
+    /// Implement this interface to enable zero-overhead active state management
+    /// </summary>
+    public interface IPoolable
+    {
+        bool Active { get; set; }
+    }
+
+    /// <summary>
     /// ObjectPool - Memory-Efficient Object Reuse System
     /// Week 1 Day 3 - TDD Implementation (C# Port from JavaScript)
     ///
@@ -156,15 +165,14 @@ namespace HiveAsteroids
         }
 
         /// <summary>
-        /// Set the Active property on an object if it has one
-        /// Uses reflection to set Active property dynamically
+        /// Set the Active property on an object if it implements IPoolable
+        /// Zero-overhead interface-based approach (no reflection)
         /// </summary>
         private void SetActive(T obj, bool value)
         {
-            var property = typeof(T).GetProperty("Active");
-            if (property != null && property.CanWrite)
+            if (obj is IPoolable poolable)
             {
-                property.SetValue(obj, value);
+                poolable.Active = value;
             }
         }
     }

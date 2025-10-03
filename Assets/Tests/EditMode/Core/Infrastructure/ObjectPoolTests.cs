@@ -6,7 +6,7 @@ namespace HiveAsteroids.Tests.Core
 {
     public class ObjectPoolTests
     {
-        private class PoolableObject
+        private class PoolableObject : IPoolable
         {
             public int Id { get; set; }
             public bool Active { get; set; }
