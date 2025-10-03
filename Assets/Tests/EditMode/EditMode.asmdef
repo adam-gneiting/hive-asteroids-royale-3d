@@ -1,0 +1,20 @@
+{
+    "name": "HiveAsteroids.Tests.EditMode",
+    "rootNamespace": "HiveAsteroids.Tests",
+    "references": [
+        "HiveAsteroids.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
