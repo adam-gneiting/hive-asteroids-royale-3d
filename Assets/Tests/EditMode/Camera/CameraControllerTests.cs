@@ -71,12 +71,13 @@ namespace HiveAsteroids.Tests.Camera
             // Arrange
             cameraController.SetFollowSpeed(5.0f);
             cameraController.SetTarget(playerTransform);
-            playerTransform.rotation = Quaternion.Euler(0, 90, 0); // 90 degrees yaw
+            cameraController.SetFollowOffset(new Vector3(0, 5, -10));
+            playerTransform.position = new Vector3(10, 0, 0); // Move player to the side
 
             // Act
             cameraController.ManualUpdate(0.016f);
 
-            // Assert - Camera should rotate towards player rotation
+            // Assert - Camera should rotate to look at player (Y rotation non-zero)
             Assert.That(cameraController.transform.rotation.eulerAngles.y, Is.Not.EqualTo(0).Within(0.1f));
         }
 

@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="119" result="Passed" total="119" passed="119" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.0640067">
+  <test-suite type="TestSuite" id="1000" name="Hive Asteroids Royal 3D" fullname="Hive Asteroids Royal 3D" runstate="Runnable" testcasecount="119" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.064007" total="119" passed="119" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1126" name="HiveAsteroids.Tests.EditMode.dll" fullname="/Users/symphony/workspaces/emerson/spec-kit-test/hive-asteriods-royal-3d/Library/ScriptAssemblies/HiveAsteroids.Tests.EditMode.dll" runstate="Runnable" testcasecount="119" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.059012" total="119" passed="119" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="61802" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1127" name="HiveAsteroids" fullname="HiveAsteroids" runstate="Runnable" testcasecount="119" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.058695" total="119" passed="119" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1128" name="Tests" fullname="HiveAsteroids.Tests" runstate="Runnable" testcasecount="119" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.058481" total="119" passed="119" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1132" name="Camera" fullname="HiveAsteroids.Tests.Camera" runstate="Runnable" testcasecount="14" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.027456" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1111" name="CameraControllerTests" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.026715" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1123" name="Camera_1000Updates_CompletesFast" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_1000Updates_CompletesFast" methodname="Camera_1000Updates_CompletesFast" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="142714145" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.010764" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1112" name="Camera_FollowsPlayer_MaintainsOffset" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_FollowsPlayer_MaintainsOffset" methodname="Camera_FollowsPlayer_MaintainsOffset" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="1462893554" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.002392" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1117" name="Camera_HighSpeed_MaintainsTrackingAccuracy" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_HighSpeed_MaintainsTrackingAccuracy" methodname="Camera_HighSpeed_MaintainsTrackingAccuracy" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="853849516" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000547" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1124" name="Camera_LooksAtPlayer_CorrectOrientation" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_LooksAtPlayer_CorrectOrientation" methodname="Camera_LooksAtPlayer_CorrectOrientation" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="411049592" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.001833" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1118" name="Camera_MultipleUpdates_ConvergesToTarget" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_MultipleUpdates_ConvergesToTarget" methodname="Camera_MultipleUpdates_ConvergesToTarget" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="1012670501" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000355" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1114" name="Camera_NoTarget_DoesNotMove" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_NoTarget_DoesNotMove" methodname="Camera_NoTarget_DoesNotMove" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="4721285" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000307" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1125" name="Camera_PlayerMovesQuickly_MaintainsLookAt" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_PlayerMovesQuickly_MaintainsLookAt" methodname="Camera_PlayerMovesQuickly_MaintainsLookAt" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="1309548479" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000319" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1113" name="Camera_PlayerRotates_CameraFollowsSmooth" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_PlayerRotates_CameraFollowsSmooth" methodname="Camera_PlayerRotates_CameraFollowsSmooth" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="171511674" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000368" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1119" name="Camera_SetFollowOffset_AffectsPosition" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_SetFollowOffset_AffectsPosition" methodname="Camera_SetFollowOffset_AffectsPosition" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="1000938287" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000160" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1120" name="Camera_SetFollowSpeed_AffectsSmoothing" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_SetFollowSpeed_AffectsSmoothing" methodname="Camera_SetFollowSpeed_AffectsSmoothing" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="609307859" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000118" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1115" name="Camera_SetTarget_BeginsFollowing" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_SetTarget_BeginsFollowing" methodname="Camera_SetTarget_BeginsFollowing" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="254632490" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000164" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1116" name="Camera_SuddenMovement_SmoothlyCatchesUp" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_SuddenMovement_SmoothlyCatchesUp" methodname="Camera_SuddenMovement_SmoothlyCatchesUp" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="550380504" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000317" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1121" name="Camera_TargetDestroyed_ContinuesWithoutError" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_TargetDestroyed_ContinuesWithoutError" methodname="Camera_TargetDestroyed_ContinuesWithoutError" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="1657245562" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000463" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1122" name="Camera_VerySmallDeltaTime_StillUpdates" fullname="HiveAsteroids.Tests.Camera.CameraControllerTests.Camera_VerySmallDeltaTime_StillUpdates" methodname="Camera_VerySmallDeltaTime_StillUpdates" classname="HiveAsteroids.Tests.Camera.CameraControllerTests" runstate="Runnable" seed="1024743975" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000273" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1131" name="Core" fullname="HiveAsteroids.Tests.Core" runstate="Runnable" testcasecount="37" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.012166" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1071" name="EventBusTests" fullname="HiveAsteroids.Tests.Core.EventBusTests" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.005207" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1080" name="EventBus_Clear_RemovesAllSubscriptions" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_Clear_RemovesAllSubscriptions" methodname="EventBus_Clear_RemovesAllSubscriptions" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="824590120" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000676" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="EventBus_DifferentEvents_OnlyCorrectCallbacksTriggered" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_DifferentEvents_OnlyCorrectCallbacksTriggered" methodname="EventBus_DifferentEvents_OnlyCorrectCallbacksTriggered" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="398034182" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000140" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1076" name="EventBus_FireNonExistentEvent_DoesNotThrow" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_FireNonExistentEvent_DoesNotThrow" methodname="EventBus_FireNonExistentEvent_DoesNotThrow" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1636362788" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000091" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1083" name="EventBus_GetEventNames_ReturnsCorrectArray" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_GetEventNames_ReturnsCorrectArray" methodname="EventBus_GetEventNames_ReturnsCorrectArray" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="947822945" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000830" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="EventBus_GetSubscriberCount_ReturnsCorrectCount" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_GetSubscriberCount_ReturnsCorrectCount" methodname="EventBus_GetSubscriberCount_ReturnsCorrectCount" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="458717231" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000176" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1084" name="EventBus_HasSubscribers_ReturnsCorrectStatus" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_HasSubscribers_ReturnsCorrectStatus" methodname="EventBus_HasSubscribers_ReturnsCorrectStatus" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="2026946367" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000212" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1074" name="EventBus_MultipleSubscribers_AllReceiveEvent" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_MultipleSubscribers_AllReceiveEvent" methodname="EventBus_MultipleSubscribers_AllReceiveEvent" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="2025679016" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000171" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="EventBus_SubscribeOnce_OnlyReceivesEventOnce" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_SubscribeOnce_OnlyReceivesEventOnce" methodname="EventBus_SubscribeOnce_OnlyReceivesEventOnce" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1663794495" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000157" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="EventBus_SubscribeToEvent_ReceivesEventWhenFired" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_SubscribeToEvent_ReceivesEventWhenFired" methodname="EventBus_SubscribeToEvent_ReceivesEventWhenFired" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="620867554" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000104" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1078" name="EventBus_SubscribeWithEmptyEventName_ThrowsError" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_SubscribeWithEmptyEventName_ThrowsError" methodname="EventBus_SubscribeWithEmptyEventName_ThrowsError" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="344333281" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000603" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="EventBus_SubscribeWithNullCallback_ThrowsError" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_SubscribeWithNullCallback_ThrowsError" methodname="EventBus_SubscribeWithNullCallback_ThrowsError" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1679366406" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000127" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1085" name="EventBus_UnsubscribeAll_RemovesAllCallbacks" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_UnsubscribeAll_RemovesAllCallbacks" methodname="EventBus_UnsubscribeAll_RemovesAllCallbacks" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="647813107" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000336" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="EventBus_UnsubscribeFromEvent_NoLongerReceivesEvents" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_UnsubscribeFromEvent_NoLongerReceivesEvents" methodname="EventBus_UnsubscribeFromEvent_NoLongerReceivesEvents" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="23912967" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000091" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1079" name="EventBus_UnsubscribeTwice_DoesNotThrow" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_UnsubscribeTwice_DoesNotThrow" methodname="EventBus_UnsubscribeTwice_DoesNotThrow" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1873765518" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000156" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1086" name="ObjectPoolTests" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.004280" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1102" name="ObjectPool_1000SpawnDespawn_CompletesFast" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_1000SpawnDespawn_CompletesFast" methodname="ObjectPool_1000SpawnDespawn_CompletesFast" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="256528597" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.001268" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="ObjectPool_Clear_RemovesAllObjects" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_Clear_RemovesAllObjects" methodname="ObjectPool_Clear_RemovesAllObjects" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="1258947152" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000158" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1098" name="ObjectPool_DespawnNullObject_DoesNotThrow" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_DespawnNullObject_DoesNotThrow" methodname="ObjectPool_DespawnNullObject_DoesNotThrow" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="1950724888" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000100" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="ObjectPool_DespawnObject_ReturnsToPool" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_DespawnObject_ReturnsToPool" methodname="ObjectPool_DespawnObject_ReturnsToPool" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="1867944773" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000073" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1100" name="ObjectPool_DespawnTwice_OnlyReturnsOnce" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_DespawnTwice_OnlyReturnsOnce" methodname="ObjectPool_DespawnTwice_OnlyReturnsOnce" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="365536092" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000093" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1099" name="ObjectPool_DespawnUnpooledObject_DoesNotThrow" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_DespawnUnpooledObject_DoesNotThrow" methodname="ObjectPool_DespawnUnpooledObject_DoesNotThrow" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="403728043" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000087" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1095" name="ObjectPool_GetActiveCount_ReturnsCorrectCount" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_GetActiveCount_ReturnsCorrectCount" methodname="ObjectPool_GetActiveCount_ReturnsCorrectCount" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="405315805" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1096" name="ObjectPool_GetAvailableCount_ReturnsCorrectCount" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_GetAvailableCount_ReturnsCorrectCount" methodname="ObjectPool_GetAvailableCount_ReturnsCorrectCount" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="1503822510" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000091" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1097" name="ObjectPool_GetTotalCount_ReturnsCorrectCount" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_GetTotalCount_ReturnsCorrectCount" methodname="ObjectPool_GetTotalCount_ReturnsCorrectCount" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="1349088846" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000092" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1091" name="ObjectPool_MultipleDespawns_AllReused" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_MultipleDespawns_AllReused" methodname="ObjectPool_MultipleDespawns_AllReused" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="529526562" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000114" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1090" name="ObjectPool_SpawnAfterDespawn_ReusesObject" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_SpawnAfterDespawn_ReusesObject" methodname="ObjectPool_SpawnAfterDespawn_ReusesObject" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="222301780" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000166" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1087" name="ObjectPool_SpawnObject_ReturnsActiveObject" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_SpawnObject_ReturnsActiveObject" methodname="ObjectPool_SpawnObject_ReturnsActiveObject" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="1052485429" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000163" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="ObjectPool_SpawnWhenPoolEmpty_CreatesNewInstance" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_SpawnWhenPoolEmpty_CreatesNewInstance" methodname="ObjectPool_SpawnWhenPoolEmpty_CreatesNewInstance" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="645785256" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000104" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1092" name="ObjectPool_WithInitialSize_PreallocatesObjects" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_WithInitialSize_PreallocatesObjects" methodname="ObjectPool_WithInitialSize_PreallocatesObjects" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="1335280346" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000070" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1093" name="ObjectPool_WithMaxSize_DoesNotExceedLimit" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_WithMaxSize_DoesNotExceedLimit" methodname="ObjectPool_WithMaxSize_DoesNotExceedLimit" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="600181093" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000110" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="ObjectPool_WithResetCallback_ResetsOnDespawn" fullname="HiveAsteroids.Tests.Core.ObjectPoolTests.ObjectPool_WithResetCallback_ResetsOnDespawn" methodname="ObjectPool_WithResetCallback_ResetsOnDespawn" classname="HiveAsteroids.Tests.Core.ObjectPoolTests" runstate="Runnable" seed="121125318" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000116" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1103" name="ServiceLocatorTests" fullname="HiveAsteroids.Tests.Core.ServiceLocatorTests" classname="HiveAsteroids.Tests.Core.ServiceLocatorTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.001893" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1109" name="ServiceLocator_Count_ReturnsCorrectValue" fullname="HiveAsteroids.Tests.Core.ServiceLocatorTests.ServiceLocator_Count_ReturnsCorrectValue" methodname="ServiceLocator_Count_ReturnsCorrectValue" classname="HiveAsteroids.Tests.Core.ServiceLocatorTests" runstate="Runnable" seed="1968231414" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000436" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1105" name="ServiceLocator_GetUnregisteredService_ReturnsNull" fullname="HiveAsteroids.Tests.Core.ServiceLocatorTests.ServiceLocator_GetUnregisteredService_ReturnsNull" methodname="ServiceLocator_GetUnregisteredService_ReturnsNull" classname="HiveAsteroids.Tests.Core.ServiceLocatorTests" runstate="Runnable" seed="1875983727" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000117" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1108" name="ServiceLocator_Has_ReturnsCorrectStatus" fullname="HiveAsteroids.Tests.Core.ServiceLocatorTests.ServiceLocator_Has_ReturnsCorrectStatus" methodname="ServiceLocator_Has_ReturnsCorrectStatus" classname="HiveAsteroids.Tests.Core.ServiceLocatorTests" runstate="Runnable" seed="698186389" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000129" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1110" name="ServiceLocator_RegisterNull_ThrowsException" fullname="HiveAsteroids.Tests.Core.ServiceLocatorTests.ServiceLocator_RegisterNull_ThrowsException" methodname="ServiceLocator_RegisterNull_ThrowsException" classname="HiveAsteroids.Tests.Core.ServiceLocatorTests" runstate="Runnable" seed="771501268" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000144" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1104" name="ServiceLocator_RegisterService_CanRetrieveService" fullname="HiveAsteroids.Tests.Core.ServiceLocatorTests.ServiceLocator_RegisterService_CanRetrieveService" methodname="ServiceLocator_RegisterService_CanRetrieveService" classname="HiveAsteroids.Tests.Core.ServiceLocatorTests" runstate="Runnable" seed="403447885" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000092" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1106" name="ServiceLocator_RegisterTwice_ReplacesService" fullname="HiveAsteroids.Tests.Core.ServiceLocatorTests.ServiceLocator_RegisterTwice_ReplacesService" methodname="ServiceLocator_RegisterTwice_ReplacesService" classname="HiveAsteroids.Tests.Core.ServiceLocatorTests" runstate="Runnable" seed="1565968016" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000125" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1107" name="ServiceLocator_Unregister_RemovesService" fullname="HiveAsteroids.Tests.Core.ServiceLocatorTests.ServiceLocator_Unregister_RemovesService" methodname="ServiceLocator_Unregister_RemovesService" classname="HiveAsteroids.Tests.Core.ServiceLocatorTests" runstate="Runnable" seed="1082988368" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000074" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1130" name="Input" fullname="HiveAsteroids.Tests.Input" runstate="Runnable" testcasecount="16" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.008472" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1054" name="TouchInputServiceTests" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.008100" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1060" name="InputService_GetFireInput_DetectsButtonPress" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.InputService_GetFireInput_DetectsButtonPress" methodname="InputService_GetFireInput_DetectsButtonPress" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="1767070424" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.001174" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1059" name="InputService_GetMovementInput_NormalizesVector" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.InputService_GetMovementInput_NormalizesVector" methodname="InputService_GetMovementInput_NormalizesVector" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="239402440" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000415" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1061" name="InputService_TouchSensitivity_AffectsInputMagnitude" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.InputService_TouchSensitivity_AffectsInputMagnitude" methodname="InputService_TouchSensitivity_AffectsInputMagnitude" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="674290490" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000282" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="TouchInput_1000Updates_CompletesFast" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_1000Updates_CompletesFast" methodname="TouchInput_1000Updates_CompletesFast" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="874850267" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000406" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="TouchInput_DuplicateTouchStart_ReplacesExisting" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_DuplicateTouchStart_ReplacesExisting" methodname="TouchInput_DuplicateTouchStart_ReplacesExisting" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="1669718433" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000089" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1058" name="TouchInput_MultiTouch_ProcessesBothInputs" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_MultiTouch_ProcessesBothInputs" methodname="TouchInput_MultiTouch_ProcessesBothInputs" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="872686605" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.003278" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="TouchInput_NoTouch_ReturnsZeroVector" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_NoTouch_ReturnsZeroVector" methodname="TouchInput_NoTouch_ReturnsZeroVector" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="1948876170" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000079" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1066" name="TouchInput_NullTouch_DoesNotThrow" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_NullTouch_DoesNotThrow" methodname="TouchInput_NullTouch_DoesNotThrow" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="834973624" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000116" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1069" name="TouchInput_Reset_ClearsAllState" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_Reset_ClearsAllState" methodname="TouchInput_Reset_ClearsAllState" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="1215545824" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000095" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="TouchInput_SetDeadzone_AffectsDetection" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_SetDeadzone_AffectsDetection" methodname="TouchInput_SetDeadzone_AffectsDetection" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="1578768423" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000114" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1065" name="TouchInput_SetMaxDistance_ClampsInput" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_SetMaxDistance_ClampsInput" methodname="TouchInput_SetMaxDistance_ClampsInput" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="1554853054" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000091" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1055" name="TouchInput_SingleTouch_ReturnsMovementVector" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_SingleTouch_ReturnsMovementVector" methodname="TouchInput_SingleTouch_ReturnsMovementVector" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="541512451" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000083" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1063" name="TouchInput_TouchCancel_ClearsInput" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_TouchCancel_ClearsInput" methodname="TouchInput_TouchCancel_ClearsInput" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="640616017" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000247" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1062" name="TouchInput_TouchEnd_ClearsInput" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_TouchEnd_ClearsInput" methodname="TouchInput_TouchEnd_ClearsInput" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="1837849612" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000108" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="TouchInput_TouchEndWithoutStart_DoesNotThrow" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_TouchEndWithoutStart_DoesNotThrow" methodname="TouchInput_TouchEndWithoutStart_DoesNotThrow" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="2089487271" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000088" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="TouchInput_TouchWithinDeadzone_ReturnsZero" fullname="HiveAsteroids.Tests.Input.TouchInputServiceTests.TouchInput_TouchWithinDeadzone_ReturnsZero" methodname="TouchInput_TouchWithinDeadzone_ReturnsZero" classname="HiveAsteroids.Tests.Input.TouchInputServiceTests" runstate="Runnable" seed="1230347930" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000085" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1129" name="Player" fullname="HiveAsteroids.Tests.Player" runstate="Runnable" testcasecount="52" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.010048" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="PlayerControllerTests" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" testcasecount="52" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.009540" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1019" name="Movement_AllAxesMaxInput_AppliesMaxTorque" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_AllAxesMaxInput_AppliesMaxTorque" methodname="Movement_AllAxesMaxInput_AppliesMaxTorque" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1022869580" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000449" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="Movement_AngularDrag_ReducesRotationOverTime" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_AngularDrag_ReducesRotationOverTime" methodname="Movement_AngularDrag_ReducesRotationOverTime" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1305904833" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000375" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1023" name="Movement_BoostAvailable_AllowsActivation" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_BoostAvailable_AllowsActivation" methodname="Movement_BoostAvailable_AllowsActivation" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1646960957" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000112" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1022" name="Movement_BoostCooldown_PreventsImmediateReuse" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_BoostCooldown_PreventsImmediateReuse" methodname="Movement_BoostCooldown_PreventsImmediateReuse" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1211071331" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000068" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1021" name="Movement_BoostDuration_DeactivatesAfterTime" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_BoostDuration_DeactivatesAfterTime" methodname="Movement_BoostDuration_DeactivatesAfterTime" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1061543048" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000068" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="Movement_BoostInput_IncreasesSpeedTemporarily" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_BoostInput_IncreasesSpeedTemporarily" methodname="Movement_BoostInput_IncreasesSpeedTemporarily" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="540362026" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000559" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="Movement_BoostMultiplier_ConfigurableValue" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_BoostMultiplier_ConfigurableValue" methodname="Movement_BoostMultiplier_ConfigurableValue" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="91488268" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000074" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1049" name="Movement_BoostWhileDead_DoesNotActivate" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_BoostWhileDead_DoesNotActivate" methodname="Movement_BoostWhileDead_DoesNotActivate" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1057847041" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="Movement_BoostWhileMoving_IncreasesVelocity" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_BoostWhileMoving_IncreasesVelocity" methodname="Movement_BoostWhileMoving_IncreasesVelocity" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="304720953" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000108" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1018" name="Movement_CombinedInput_MagnitudeCorrect" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_CombinedInput_MagnitudeCorrect" methodname="Movement_CombinedInput_MagnitudeCorrect" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1549905283" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000087" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="Movement_CombinedInput_ProducesCorrectTorqueVector" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_CombinedInput_ProducesCorrectTorqueVector" methodname="Movement_CombinedInput_ProducesCorrectTorqueVector" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="342027395" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000097" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1009" name="Movement_CombinedInput_ProducesCorrectVector" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_CombinedInput_ProducesCorrectVector" methodname="Movement_CombinedInput_ProducesCorrectVector" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1187950822" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="Movement_ForwardInput_AcceleratesForward" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_ForwardInput_AcceleratesForward" methodname="Movement_ForwardInput_AcceleratesForward" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1929561689" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="Movement_InZeroGravity_MaintainsVelocity" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_InZeroGravity_MaintainsVelocity" methodname="Movement_InZeroGravity_MaintainsVelocity" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="393404078" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000095" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="Movement_NegativePitchInput_RotatesOppositeDirection" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_NegativePitchInput_RotatesOppositeDirection" methodname="Movement_NegativePitchInput_RotatesOppositeDirection" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="879951868" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000066" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="Movement_NegativeRollInput_RotatesOppositeDirection" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_NegativeRollInput_RotatesOppositeDirection" methodname="Movement_NegativeRollInput_RotatesOppositeDirection" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="909972771" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000071" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="Movement_NegativeYawInput_RotatesOppositeDirection" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_NegativeYawInput_RotatesOppositeDirection" methodname="Movement_NegativeYawInput_RotatesOppositeDirection" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1649881741" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000066" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="Movement_PitchInput_RotatesAroundXAxis" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_PitchInput_RotatesAroundXAxis" methodname="Movement_PitchInput_RotatesAroundXAxis" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1096059064" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000110" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="Movement_PitchMaxInput_AppliesMaxTorque" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_PitchMaxInput_AppliesMaxTorque" methodname="Movement_PitchMaxInput_AppliesMaxTorque" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1161626858" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000078" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="Movement_RollInput_RotatesAroundZAxis" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_RollInput_RotatesAroundZAxis" methodname="Movement_RollInput_RotatesAroundZAxis" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="338036343" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000106" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="Movement_RotationalInertia_MaintainsAngularVelocity" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_RotationalInertia_MaintainsAngularVelocity" methodname="Movement_RotationalInertia_MaintainsAngularVelocity" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1599562281" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000093" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="Movement_StrafeInput_AcceleratesSideways" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_StrafeInput_AcceleratesSideways" methodname="Movement_StrafeInput_AcceleratesSideways" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="101589873" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000073" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1008" name="Movement_VerticalInput_AcceleratesUpDown" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_VerticalInput_AcceleratesUpDown" methodname="Movement_VerticalInput_AcceleratesUpDown" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1599840238" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000066" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1050" name="Movement_VerySmallInput_RespectedNotIgnored" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_VerySmallInput_RespectedNotIgnored" methodname="Movement_VerySmallInput_RespectedNotIgnored" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1901189334" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000065" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="Movement_WithDrag_DeceleratesOverTime" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_WithDrag_DeceleratesOverTime" methodname="Movement_WithDrag_DeceleratesOverTime" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="899407985" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000138" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="Movement_YawInput_RotatesAroundYAxis" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_YawInput_RotatesAroundYAxis" methodname="Movement_YawInput_RotatesAroundYAxis" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1061977870" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000109" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1048" name="Movement_ZeroRotationInput_NoTorqueApplied" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.Movement_ZeroRotationInput_NoTorqueApplied" methodname="Movement_ZeroRotationInput_NoTorqueApplied" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="518871570" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000063" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1052" name="PlayerController_1000RotationUpdates_CompletesFast" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_1000RotationUpdates_CompletesFast" methodname="PlayerController_1000RotationUpdates_CompletesFast" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1079424113" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000175" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1051" name="PlayerController_1000Updates_CompletesFast" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_1000Updates_CompletesFast" methodname="PlayerController_1000Updates_CompletesFast" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="78786817" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000218" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1053" name="PlayerController_BoostActivation_NoPerformanceDegradation" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_BoostActivation_NoPerformanceDegradation" methodname="PlayerController_BoostActivation_NoPerformanceDegradation" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1810150261" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000237" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="PlayerController_HealthAboveMax_ClampsToMax" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_HealthAboveMax_ClampsToMax" methodname="PlayerController_HealthAboveMax_ClampsToMax" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="590450873" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000086" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="PlayerController_HealthZero_EntersDyingState" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_HealthZero_EntersDyingState" methodname="PlayerController_HealthZero_EntersDyingState" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="753995886" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000060" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1033" name="PlayerController_InitialState_IsAlive" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_InitialState_IsAlive" methodname="PlayerController_InitialState_IsAlive" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="662122893" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000054" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="PlayerController_MaxSpeedReached_ClampsVelocity" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_MaxSpeedReached_ClampsVelocity" methodname="PlayerController_MaxSpeedReached_ClampsVelocity" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="876852135" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000099" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1044" name="PlayerController_NegativeDamage_DoesNotHeal" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_NegativeDamage_DoesNotHeal" methodname="PlayerController_NegativeDamage_DoesNotHeal" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="821380188" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000067" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1047" name="PlayerController_NoRigidbody_ProcessInputDoesNotThrow" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_NoRigidbody_ProcessInputDoesNotThrow" methodname="PlayerController_NoRigidbody_ProcessInputDoesNotThrow" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="577303093" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000112" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1046" name="PlayerController_NoRigidbody_UpdateDoesNotThrow" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_NoRigidbody_UpdateDoesNotThrow" methodname="PlayerController_NoRigidbody_UpdateDoesNotThrow" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="101839160" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000085" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1043" name="PlayerController_NullInput_DoesNotThrow" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_NullInput_DoesNotThrow" methodname="PlayerController_NullInput_DoesNotThrow" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="949315393" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000092" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="PlayerController_Rotation_MatchesInputDirection" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_Rotation_MatchesInputDirection" methodname="PlayerController_Rotation_MatchesInputDirection" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1298681157" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000067" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1038" name="PlayerController_SetAngularDrag_AffectsRotationalDeceleration" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_SetAngularDrag_AffectsRotationalDeceleration" methodname="PlayerController_SetAngularDrag_AffectsRotationalDeceleration" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1394186154" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1037" name="PlayerController_SetDrag_AffectsDeceleration" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_SetDrag_AffectsDeceleration" methodname="PlayerController_SetDrag_AffectsDeceleration" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1823557809" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000064" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1034" name="PlayerController_SetMaxSpeed_AffectsVelocityClamping" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_SetMaxSpeed_AffectsVelocityClamping" methodname="PlayerController_SetMaxSpeed_AffectsVelocityClamping" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1794612890" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1040" name="PlayerController_SetMaxSpeed_RejectsNegative" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_SetMaxSpeed_RejectsNegative" methodname="PlayerController_SetMaxSpeed_RejectsNegative" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="233922024" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000063" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1039" name="PlayerController_SetMaxSpeed_RejectsZero" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_SetMaxSpeed_RejectsZero" methodname="PlayerController_SetMaxSpeed_RejectsZero" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="997122363" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000065" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="PlayerController_SetRotationSpeed_AffectsTorque" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_SetRotationSpeed_AffectsTorque" methodname="PlayerController_SetRotationSpeed_AffectsTorque" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="837804389" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000101" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="PlayerController_SetRotationSpeed_RejectsNegative" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_SetRotationSpeed_RejectsNegative" methodname="PlayerController_SetRotationSpeed_RejectsNegative" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1551998216" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1035" name="PlayerController_SetThrustPower_AffectsAcceleration" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_SetThrustPower_AffectsAcceleration" methodname="PlayerController_SetThrustPower_AffectsAcceleration" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="669207472" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000134" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="PlayerController_SetThrustPower_RejectsZero" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_SetThrustPower_RejectsZero" methodname="PlayerController_SetThrustPower_RejectsZero" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="30097686" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000062" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="PlayerController_Spawn_ResetsHealthToMax" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_Spawn_ResetsHealthToMax" methodname="PlayerController_Spawn_ResetsHealthToMax" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="722044857" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000179" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1030" name="PlayerController_TakeDamage_ReducesHealth" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_TakeDamage_ReducesHealth" methodname="PlayerController_TakeDamage_ReducesHealth" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1215725115" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000070" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="PlayerController_WithMoveInput_AppliesForceToRigidbody" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_WithMoveInput_AppliesForceToRigidbody" methodname="PlayerController_WithMoveInput_AppliesForceToRigidbody" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="1619189068" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000079" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="PlayerController_WithoutInput_NoForceApplied" fullname="HiveAsteroids.Tests.Player.PlayerControllerTests.PlayerController_WithoutInput_NoForceApplied" methodname="PlayerController_WithoutInput_NoForceApplied" classname="HiveAsteroids.Tests.Player.PlayerControllerTests" runstate="Runnable" seed="436194022" result="Passed" start-time="2025-10-04 21:24:45Z" end-time="2025-10-04 21:24:45Z" duration="0.000065" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: TestResults-final.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

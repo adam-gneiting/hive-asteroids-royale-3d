@@ -9,7 +9,7 @@ namespace HiveAsteroids.Camera
     /// Features:
     /// - Camera follow with configurable offset
     /// - Smooth interpolation (lerp-based)
-    /// - Follows player rotation (camera looks where ship faces)
+    /// - Camera looks at player position (tracks player)
     ///
     /// Unity MonoBehaviour Implementation
     /// </summary>
@@ -126,9 +126,17 @@ namespace HiveAsteroids.Camera
                 lerpFactor
             );
 
-            // Camera rotation follows player rotation
-            // Copy player's rotation to camera
-            transform.rotation = target.rotation;
+            // Camera looks at the target player position
+            // Calculate direction from camera to player
+            Vector3 directionToTarget = target.position - transform.position;
+
+            // Only update rotation if there's a valid direction
+            if (directionToTarget.sqrMagnitude > 0.001f)
+            {
+                // Create rotation that looks at the player
+                Quaternion targetRotation = Quaternion.LookRotation(directionToTarget);
+                transform.rotation = targetRotation;
+            }
         }
 
         #endregion
