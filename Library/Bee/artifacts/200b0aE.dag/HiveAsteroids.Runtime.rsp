@@ -358,8 +358,12 @@
 "Assets/Scripts/Core/Infrastructure/ServiceLocator.cs"
 "Assets/Scripts/Input/ITouchEvent.cs"
 "Assets/Scripts/Input/TouchInputService.cs"
+"Assets/Scripts/Player/IRigidbodyWrapper.cs"
+"Assets/Scripts/Player/ITransformWrapper.cs"
 "Assets/Scripts/Player/PlayerController.cs"
 "Assets/Scripts/Player/PlayerControllerBehaviour.cs"
+"Assets/Scripts/Player/UnityRigidbodyWrapper.cs"
+"Assets/Scripts/Player/UnityTransformWrapper.cs"
 -langversion:9.0
 /deterministic
 /optimize+

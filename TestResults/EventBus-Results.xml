@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="14" result="Passed" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.0283622">
+  <test-suite type="TestSuite" id="1000" name="Hive Asteroids Royal 3D" fullname="Hive Asteroids Royal 3D" runstate="Runnable" testcasecount="119" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.028362" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1126" name="HiveAsteroids.Tests.EditMode.dll" fullname="/Users/symphony/workspaces/emerson/spec-kit-test/hive-asteriods-royal-3d/Library/ScriptAssemblies/HiveAsteroids.Tests.EditMode.dll" runstate="Runnable" testcasecount="119" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.023450" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="27173" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1127" name="HiveAsteroids" fullname="HiveAsteroids" runstate="Runnable" testcasecount="119" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.023033" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1128" name="Tests" fullname="HiveAsteroids.Tests" runstate="Runnable" testcasecount="119" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.022752" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1131" name="Core" fullname="HiveAsteroids.Tests.Core" runstate="Runnable" testcasecount="37" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.022113" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1071" name="EventBusTests" fullname="HiveAsteroids.Tests.Core.EventBusTests" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.021324" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1080" name="EventBus_Clear_RemovesAllSubscriptions" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_Clear_RemovesAllSubscriptions" methodname="EventBus_Clear_RemovesAllSubscriptions" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="517549938" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.007215" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="EventBus_DifferentEvents_OnlyCorrectCallbacksTriggered" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_DifferentEvents_OnlyCorrectCallbacksTriggered" methodname="EventBus_DifferentEvents_OnlyCorrectCallbacksTriggered" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1829888089" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000216" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1076" name="EventBus_FireNonExistentEvent_DoesNotThrow" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_FireNonExistentEvent_DoesNotThrow" methodname="EventBus_FireNonExistentEvent_DoesNotThrow" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1587331301" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000497" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1083" name="EventBus_GetEventNames_ReturnsCorrectArray" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_GetEventNames_ReturnsCorrectArray" methodname="EventBus_GetEventNames_ReturnsCorrectArray" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="376730278" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.002693" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="EventBus_GetSubscriberCount_ReturnsCorrectCount" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_GetSubscriberCount_ReturnsCorrectCount" methodname="EventBus_GetSubscriberCount_ReturnsCorrectCount" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="761395725" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000185" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1084" name="EventBus_HasSubscribers_ReturnsCorrectStatus" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_HasSubscribers_ReturnsCorrectStatus" methodname="EventBus_HasSubscribers_ReturnsCorrectStatus" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="918987351" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000219" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1074" name="EventBus_MultipleSubscribers_AllReceiveEvent" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_MultipleSubscribers_AllReceiveEvent" methodname="EventBus_MultipleSubscribers_AllReceiveEvent" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1286064406" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000156" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="EventBus_SubscribeOnce_OnlyReceivesEventOnce" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_SubscribeOnce_OnlyReceivesEventOnce" methodname="EventBus_SubscribeOnce_OnlyReceivesEventOnce" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1182380096" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000153" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="EventBus_SubscribeToEvent_ReceivesEventWhenFired" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_SubscribeToEvent_ReceivesEventWhenFired" methodname="EventBus_SubscribeToEvent_ReceivesEventWhenFired" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="510614382" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000099" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1078" name="EventBus_SubscribeWithEmptyEventName_ThrowsError" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_SubscribeWithEmptyEventName_ThrowsError" methodname="EventBus_SubscribeWithEmptyEventName_ThrowsError" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1211973238" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.001259" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="EventBus_SubscribeWithNullCallback_ThrowsError" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_SubscribeWithNullCallback_ThrowsError" methodname="EventBus_SubscribeWithNullCallback_ThrowsError" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="238651764" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000123" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1085" name="EventBus_UnsubscribeAll_RemovesAllCallbacks" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_UnsubscribeAll_RemovesAllCallbacks" methodname="EventBus_UnsubscribeAll_RemovesAllCallbacks" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1973185763" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000357" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="EventBus_UnsubscribeFromEvent_NoLongerReceivesEvents" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_UnsubscribeFromEvent_NoLongerReceivesEvents" methodname="EventBus_UnsubscribeFromEvent_NoLongerReceivesEvents" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1889601547" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000086" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1079" name="EventBus_UnsubscribeTwice_DoesNotThrow" fullname="HiveAsteroids.Tests.Core.EventBusTests.EventBus_UnsubscribeTwice_DoesNotThrow" methodname="EventBus_UnsubscribeTwice_DoesNotThrow" classname="HiveAsteroids.Tests.Core.EventBusTests" runstate="Runnable" seed="1679663461" result="Passed" start-time="2025-10-04 21:03:59Z" end-time="2025-10-04 21:03:59Z" duration="0.000158" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /Users/symphony/workspaces/emerson/spec-kit-test/hive-asteriods-royal-3d/TestResults/EventBus-Results.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
