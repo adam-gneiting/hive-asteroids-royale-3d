@@ -18,7 +18,10 @@ namespace HiveAsteroids
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
-            controller = new PlayerController(rb, transform);
+            controller = new PlayerController(
+                new UnityRigidbodyWrapper(rb),
+                new UnityTransformWrapper(transform)
+            );
         }
 
         /// <summary>
@@ -62,15 +65,8 @@ namespace HiveAsteroids
         }
 
         /// <summary>
-        /// Unity Update lifecycle hook - delegates to PlayerController
-        /// </summary>
-        private void Update()
-        {
-            controller?.Update(Time.deltaTime);
-        }
-
-        /// <summary>
         /// Unity FixedUpdate lifecycle hook for physics - delegates to PlayerController
+        /// Physics-based movement (AddForce/AddTorque) must use FixedUpdate for consistent physics simulation
         /// </summary>
         private void FixedUpdate()
         {

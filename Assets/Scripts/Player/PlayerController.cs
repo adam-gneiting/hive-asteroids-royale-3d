@@ -15,12 +15,13 @@ namespace HiveAsteroids
     /// - Basic health/damage system
     ///
     /// Note: This is a plain C# class for testing. Unity integration will use MonoBehaviour wrapper.
+    /// Performance: Uses interface abstraction instead of reflection (10-100x faster)
     /// </summary>
     public class PlayerController
     {
-        // Use object to accept both real Unity types and test mocks
-        private readonly object rigidbody;
-        private readonly object transform;
+        // Use interfaces for testability without reflection overhead
+        private readonly IRigidbodyWrapper rigidbody;
+        private readonly ITransformWrapper transform;
 
         // Movement configuration
         public float MaxSpeed { get; private set; } = 50f; // m/s
@@ -49,9 +50,9 @@ namespace HiveAsteroids
         private Vector3 currentRotation = Vector3.zero;
 
         /// <summary>
-        /// Create PlayerController with rigidbody and transform (accepts mocks or real Unity types)
+        /// Create PlayerController with rigidbody and transform wrappers
         /// </summary>
-        public PlayerController(object rigidbody, object transform)
+        public PlayerController(IRigidbodyWrapper rigidbody, ITransformWrapper transform)
         {
             this.rigidbody = rigidbody;
             this.transform = transform;
@@ -90,8 +91,8 @@ namespace HiveAsteroids
                 moveInput.z * effectiveThrust
             );
 
-            // Apply force to rigidbody
-            CallMethod(rigidbody, "AddForce", force);
+            // Apply force to rigidbody (direct interface call - no reflection)
+            rigidbody.AddForce(force);
         }
 
         /// <summary>
@@ -122,8 +123,8 @@ namespace HiveAsteroids
                 rotationInput.z * RotationSpeed
             );
 
-            // Apply torque to rigidbody
-            CallMethod(rigidbody, "AddTorque", torque);
+            // Apply torque to rigidbody (direct interface call - no reflection)
+            rigidbody.AddTorque(torque);
         }
 
         /// <summary>
@@ -154,17 +155,17 @@ namespace HiveAsteroids
         }
 
         /// <summary>
-        /// Clamp rigidbody velocity to max speed
+        /// Clamp rigidbody velocity to max speed (direct property access - no reflection)
         /// </summary>
         private void ClampVelocity()
         {
-            Vector3 velocity = GetProperty<Vector3>(rigidbody, "Velocity");
+            Vector3 velocity = rigidbody.Velocity;
             float speed = velocity.magnitude;
 
             if (speed > MaxSpeed)
             {
                 float scale = MaxSpeed / speed;
-                SetProperty(rigidbody, "Velocity", velocity * scale);
+                rigidbody.Velocity = velocity * scale;
             }
         }
 
@@ -234,17 +235,17 @@ namespace HiveAsteroids
             health = maxHealth;
             state = "alive";
 
-            // Reset physics
+            // Reset physics (direct property access - no reflection)
             if (rigidbody != null)
             {
-                SetProperty(rigidbody, "Velocity", Vector3.zero);
-                SetProperty(rigidbody, "AngularVelocity", Vector3.zero);
-                SetProperty(rigidbody, "Position", position);
+                rigidbody.Velocity = Vector3.zero;
+                rigidbody.AngularVelocity = Vector3.zero;
+                rigidbody.Position = position;
             }
 
             if (transform != null)
             {
-                SetProperty(transform, "Position", position);
+                transform.Position = position;
             }
 
             // Reset input
@@ -417,7 +418,7 @@ namespace HiveAsteroids
         }
 
         /// <summary>
-        /// Apply drag to velocity and angular velocity
+        /// Apply drag to velocity and angular velocity (direct property access - no reflection)
         /// </summary>
         private void ApplyDrag(float deltaTime)
         {
@@ -425,64 +426,28 @@ namespace HiveAsteroids
             if (Drag > 0)
             {
                 float dragFactor = 1 - (Drag * deltaTime);
-                Vector3 velocity = GetProperty<Vector3>(rigidbody, "Velocity");
+                Vector3 velocity = rigidbody.Velocity;
 
-                SetProperty(rigidbody, "Velocity", new Vector3(
+                rigidbody.Velocity = new Vector3(
                     velocity.x * dragFactor,
                     velocity.y * dragFactor,
                     velocity.z * dragFactor
-                ));
+                );
             }
 
             // Apply angular drag
             if (AngularDrag > 0)
             {
                 float angularDragFactor = 1 - (AngularDrag * deltaTime);
-                Vector3 angularVelocity = GetProperty<Vector3>(rigidbody, "AngularVelocity");
+                Vector3 angularVelocity = rigidbody.AngularVelocity;
 
-                SetProperty(rigidbody, "AngularVelocity", new Vector3(
+                rigidbody.AngularVelocity = new Vector3(
                     angularVelocity.x * angularDragFactor,
                     angularVelocity.y * angularDragFactor,
                     angularVelocity.z * angularDragFactor
-                ));
+                );
             }
         }
 
-        /// <summary>
-        /// Get property value using reflection (supports both Unity types and test mocks)
-        /// </summary>
-        private T GetProperty<T>(object obj, string propertyName)
-        {
-            var property = obj.GetType().GetProperty(propertyName);
-            if (property != null && property.CanRead)
-            {
-                return (T)property.GetValue(obj);
-            }
-            return default(T);
-        }
-
-        /// <summary>
-        /// Set property value using reflection (supports both Unity types and test mocks)
-        /// </summary>
-        private void SetProperty(object obj, string propertyName, object value)
-        {
-            var property = obj.GetType().GetProperty(propertyName);
-            if (property != null && property.CanWrite)
-            {
-                property.SetValue(obj, value);
-            }
-        }
-
-        /// <summary>
-        /// Call method using reflection (supports both Unity types and test mocks)
-        /// </summary>
-        private void CallMethod(object obj, string methodName, params object[] parameters)
-        {
-            var method = obj.GetType().GetMethod(methodName);
-            if (method != null)
-            {
-                method.Invoke(obj, parameters);
-            }
-        }
     }
 }

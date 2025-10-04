@@ -801,9 +801,9 @@ namespace HiveAsteroids.Tests.Player
     #region Mock Classes
 
     /// <summary>
-    /// Mock Rigidbody for testing
+    /// Mock Rigidbody for testing - implements IRigidbodyWrapper for zero-reflection performance
     /// </summary>
-    public class MockRigidbody
+    public class MockRigidbody : HiveAsteroids.IRigidbodyWrapper
     {
         public Vector3 Velocity { get; set; }
         public Vector3 AngularVelocity { get; set; }
@@ -840,9 +840,9 @@ namespace HiveAsteroids.Tests.Player
     }
 
     /// <summary>
-    /// Mock Transform for testing
+    /// Mock Transform for testing - implements ITransformWrapper
     /// </summary>
-    public class MockTransform
+    public class MockTransform : HiveAsteroids.ITransformWrapper
     {
         public Vector3 Position { get; set; }
         public Quaternion Rotation { get; set; }

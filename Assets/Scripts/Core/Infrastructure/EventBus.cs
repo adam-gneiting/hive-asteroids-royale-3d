@@ -14,6 +14,7 @@ namespace HiveAsteroids
     public class EventBus
     {
         private readonly Dictionary<string, List<Action<object>>> events = new Dictionary<string, List<Action<object>>>();
+        private Action<object>[] callbackBuffer = new Action<object>[16]; // Reusable buffer for zero-allocation iteration
 
         /// <summary>
         /// Subscribe to an event
@@ -74,6 +75,7 @@ namespace HiveAsteroids
 
         /// <summary>
         /// Fire an event to all subscribers
+        /// Zero-allocation implementation using array buffer
         /// </summary>
         /// <param name="eventName">Event identifier</param>
         /// <param name="data">Data to pass to subscribers</param>
@@ -85,13 +87,29 @@ namespace HiveAsteroids
             }
 
             var subscribers = events[eventName];
+            int subscriberCount = subscribers.Count;
+
+            if (subscriberCount == 0)
+            {
+                return;
+            }
+
+            // Expand buffer if needed (rare operation, amortized zero-allocation)
+            if (subscriberCount > callbackBuffer.Length)
+            {
+                callbackBuffer = new Action<object>[subscriberCount * 2];
+            }
+
+            // Copy subscribers to buffer to handle concurrent modification
+            // This is zero-allocation after initial buffer allocation
+            subscribers.CopyTo(callbackBuffer, 0);
 
             // Call all subscribers, catching errors to prevent one callback from breaking others
-            foreach (var callback in new List<Action<object>>(subscribers)) // Copy to prevent modification during iteration
+            for (int i = 0; i < subscriberCount; i++)
             {
                 try
                 {
-                    callback(data);
+                    callbackBuffer[i](data);
                 }
                 catch (Exception ex)
                 {
