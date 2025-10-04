@@ -1,15 +1,39 @@
-# Unity Developer Agent - Usage Guide
+# Unity C# Development with Enhanced Agents - Usage Guide
 
 ## Purpose
 
-The Unity Developer agent is an expert in Unity C# development, specializing in:
+The **coder** and **code-analyzer** agents have been enhanced with Unity C# expertise, specializing in:
 - Unity framework best practices
 - Performance optimization for mobile games
 - Unity-specific design patterns
 - MonoBehaviour lifecycle management
 - Test-Driven Development with Unity Test Framework
 
-## When to Use Unity Developer Agent
+## Enhanced Agent Capabilities
+
+### Coder Agent (Enhanced with Unity Expertise)
+**Configuration:** `.hive-mind/config/coder-unity-enhancement.json`
+
+**New Capabilities:**
+- Unity MonoBehaviour lifecycle hook expertise
+- Unity design patterns (ServiceLocator, ObjectPool, EventBus)
+- Performance optimization for mobile 60 FPS
+- Algorithm complexity analysis (Big O/Little O)
+- GC allocation elimination
+- Testable architecture patterns
+
+### Code-Analyzer Agent (Enhanced with Performance Analysis)
+**Configuration:** `.hive-mind/config/code-analyzer-unity-enhancement.json`
+
+**New Capabilities:**
+- Big O time complexity (best/average/worst case)
+- Big O space complexity (auxiliary/total)
+- Little-o asymptotic analysis
+- Unity frame budget impact (60 FPS = 16.67ms)
+- GC allocation detection
+- Scalability projections (100, 1000, 10000 objects)
+
+## When to Use Enhanced Agents
 
 ### Required for:
 - ✅ All Unity C# code implementation
