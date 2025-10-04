@@ -116,6 +116,48 @@ Quality Gates:
 Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
 
+### Step 2.5: PRE-MERGE FULL TEST VALIDATION (MANDATORY)
+
+**🚨 CRITICAL: Run FULL test suite on feature branch BEFORE merging**
+
+This step is **MANDATORY** and prevents breaking main branch.
+
+**Why This Is Critical:**
+- Individual agents only test their specific changes
+- Agent test reports ≠ Full codebase validation
+- Untested integration points can break other components
+- **Week 2 Code Quality lesson**: Skipping this broke CameraController tests
+
+**Process:**
+
+```bash
+# Spawn tester agent to run COMPREHENSIVE test suite
+# This validates ALL 119 tests, not just changed components
+```
+
+**Tester Agent Task:**
+```
+Run full Unity EditMode test suite on feature branch:
+- Command: Unity -runTests -testPlatform EditMode
+- Verify ALL tests pass (not just changed components)
+- Report total pass/fail count
+- Flag ANY failures before merge approval
+```
+
+**Success Criteria:**
+- [ ] 100% of tests passing (no failures)
+- [ ] No test failures in ANY component
+- [ ] Coverage maintained or improved
+- [ ] Zero regressions detected
+
+**If ANY test fails:**
+1. ❌ DO NOT merge to main
+2. 🔧 Fix failing tests on feature branch
+3. ✅ Re-run full test suite
+4. Only merge when 100% passing
+
+**Only after 100% passing**, proceed to Step 3: Merge to Main
+
 ### Step 3: Merge to Main
 
 ```bash
