@@ -17,8 +17,8 @@ namespace HiveAsteroids
 
         public Vector3 Velocity
         {
-            get => rigidbody.velocity;
-            set => rigidbody.velocity = value;
+            get => rigidbody.linearVelocity;
+            set => rigidbody.linearVelocity = value;
         }
 
         public Vector3 AngularVelocity
