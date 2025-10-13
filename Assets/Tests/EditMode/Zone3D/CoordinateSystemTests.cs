@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using HiveAsteroids.Core.SeamlessSpace;
 
-namespace HiveAsteroids.Tests.EditMode.Zone3D
+namespace HiveAsteroids.Tests.EditMode.Zone3DTests
 {
     /// <summary>
     /// Week 3 Day 1-2: Zone3D Coordinate System Tests
